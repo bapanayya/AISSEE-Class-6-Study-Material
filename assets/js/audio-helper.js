@@ -25,31 +25,38 @@
   }
 
   function isIndianVoice(v) {
-    const lang = (v.lang || "").toLowerCase();
     const name = (v.name || "").toLowerCase();
-    return (
-      lang === "en-in" ||
-      lang.startsWith("en-in") ||
-      /india|neerja|prabhat|heera|ravi|veena|rishi|aditi|priya|kavya|ananya|aarti|rehaan|kunal|madhur|swara/i.test(name)
-    );
+    return /neerja|prabhat|heera|ravi/i.test(name);
   }
 
   function getSortedIndianVoices() {
     if (!cachedVoices.length && "speechSynthesis" in window) {
       cachedVoices = window.speechSynthesis.getVoices() || [];
     }
-    const list = cachedVoices.filter(isIndianVoice);
-    return list.sort((a, b) => {
+    const matching = cachedVoices.filter(isIndianVoice).sort((a, b) => {
       const score = (v) => {
         let s = 0;
-        if (isNaturalVoice(v)) s += 80;
-        if (/neerja|prabhat/i.test(v.name)) s += 40;
-        if (/heera|ravi|veena|rishi/i.test(v.name)) s += 20;
+        if (isNaturalVoice(v)) s += 100;
+        if (/neerja/i.test(v.name)) s += 40;
+        else if (/prabhat/i.test(v.name)) s += 30;
+        else if (/heera/i.test(v.name)) s += 20;
+        else if (/ravi/i.test(v.name)) s += 10;
         return s;
       };
-      const diff = score(b) - score(a);
-      return diff !== 0 ? diff : a.name.localeCompare(b.name);
+      return score(b) - score(a);
     });
+    // Deduplicate so each of Neerja, Prabhat, Heera, Ravi appears once (preferring Natural)
+    const seen = new Set();
+    const unique = [];
+    for (const v of matching) {
+      const m = (v.name || "").match(/(neerja|prabhat|heera|ravi)/i);
+      const key = m ? m[1].toLowerCase() : v.name.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        unique.push(v);
+      }
+    }
+    return unique;
   }
 
   function getSortedEnglishVoices() {
