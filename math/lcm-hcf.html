@@ -464,19 +464,22 @@
     <section id="step-labs" class="lesson-section card">
       <div class="section-head">
         <div>
-          <h2>Step 2 · 6 Visual Discovery Labs</h2>
-          <p>Explore LCM &amp; HCF in six different visual ways—number arcs, grids, bubbles, trees, Venn circles &amp; ladders!</p>
+          <h2>Step 4 · 6 Visual Discovery Labs</h2>
+          <p>Choose any visual lab from the menu below — number arcs, grids, bubbles, trees, Venn circles &amp; ladders!</p>
         </div>
         <span class="tag tag-purple">+10 Star XP for exploring</span>
       </div>
 
-      <div class="lab-tabs no-print" role="tablist" aria-label="Choose a visual lab">
-        <button type="button" class="lab-tab is-active" data-lab="lab-arcs" role="tab">🦘 Leap Arcs</button>
-        <button type="button" class="lab-tab" data-lab="lab-lcm" role="tab">🐸 Multiple Grid</button>
-        <button type="button" class="lab-tab" data-lab="lab-hcf" role="tab">🫧 Factor Bubbles</button>
-        <button type="button" class="lab-tab" data-lab="lab-tree" role="tab">🌳 Factor Tree</button>
-        <button type="button" class="lab-tab" data-lab="lab-venn" role="tab">⭕ Venn Diagram</button>
-        <button type="button" class="lab-tab" data-lab="lab-ladder" role="tab">🪜 Division Ladder</button>
+      <div class="lab-select-wrap no-print">
+        <label for="lab-dropdown">🔽 Select a Visual Lab:</label>
+        <select id="lab-dropdown" class="lab-select" aria-label="Select a visual lab">
+          <option value="lab-arcs">🦘 Lab 1: Leap Arcs Number Line (LCM)</option>
+          <option value="lab-lcm">🐸 Lab 2: Multiple Hopper Grid (LCM)</option>
+          <option value="lab-hcf">🫧 Lab 3: Factor Bubbles (HCF)</option>
+          <option value="lab-tree">🌳 Lab 4: Prime Factor Tree</option>
+          <option value="lab-venn">⭕ Lab 5: Prime-Factor Venn Diagram</option>
+          <option value="lab-ladder">🪜 Lab 6: Common Division Ladder &amp; Golden Rule</option>
+        </select>
       </div>
 
       <!-- LAB A: SVG LEAP ARCS NUMBER LINE -->
@@ -681,7 +684,7 @@
     <section id="step-puzzles" class="lesson-section card no-print">
       <div class="section-head">
         <div>
-          <h2>Step 3 · Interactive Sound Puzzles</h2>
+          <h2>Step 5 · Interactive Sound Puzzles</h2>
           <p>Turn up your speakers! Learn by hearing brass bells, scissors snips, traffic beeps &amp; celebratory chimes.</p>
         </div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
@@ -691,10 +694,13 @@
         </div>
       </div>
 
-      <div class="lab-tabs" role="tablist" aria-label="Choose a sound puzzle">
-        <button type="button" class="lab-tab is-active" data-pz="pz-bells" role="tab">🔔 Puzzle 1: Swinging Bells (LCM)</button>
-        <button type="button" class="lab-tab" data-pz="pz-ribbon" role="tab">✂️ Puzzle 2: Ribbon Cutter (HCF)</button>
-        <button type="button" class="lab-tab" data-pz="pz-match" role="tab">🧩 Puzzle 3: Speed Match Board</button>
+      <div class="lab-select-wrap">
+        <label for="puzzle-dropdown">🔽 Select a Sound Puzzle:</label>
+        <select id="puzzle-dropdown" class="lab-select is-puzzle" aria-label="Select a sound puzzle">
+          <option value="pz-bells">🔔 Puzzle 1: Swinging Bells &amp; Traffic Light (LCM)</option>
+          <option value="pz-ribbon">✂️ Puzzle 2: Ribbon Cutter (HCF)</option>
+          <option value="pz-match">🧩 Puzzle 3: Speed Match Board</option>
+        </select>
       </div>
 
       <!-- PUZZLE 1: SWINGING BRASS BELLS & TRAFFIC LIGHT -->
@@ -827,7 +833,7 @@
     <section id="step-quick" class="lesson-section card no-print">
       <div class="section-head">
         <div>
-          <h2>Step 4 · Quick Check Warm-Up</h2>
+          <h2>Step 6 · Quick Check Warm-Up</h2>
           <p>4 super-quick questions to lock in the ideas before the main quiz!</p>
         </div>
         <span class="tag tag-green">+15 Star XP</span>
@@ -845,7 +851,7 @@
     <section id="step-quiz" class="lesson-section card no-print">
       <div class="section-head">
         <div>
-          <h2>Step 5 · Cadet Quiz — 15 AISSEE MCQs</h2>
+          <h2>Step 7 · Cadet Quiz — 15 AISSEE MCQs</h2>
           <p>Take your time! Use <strong>Need a Hint?</strong> if stuck. Score <strong>9+ (60%)</strong> to unlock the <strong>🏅 Factor Master</strong> badge!</p>
         </div>
         <span class="tag tag-gold">15 Questions · No Negative Marking</span>
@@ -1045,23 +1051,22 @@
     });
     updateFmLab();
 
-    // Generic tab switcher for both Labs and Puzzles
-    function wireTabGroup(tabSelector, panelPrefix, markLab) {
-      document.querySelectorAll(tabSelector).forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetId = btn.dataset[panelPrefix];
-          const section = btn.closest("section");
-          section.querySelectorAll(tabSelector).forEach((b) => b.classList.remove("is-active"));
-          section.querySelectorAll(".lab-panel").forEach((p) => p.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          document.getElementById(targetId).classList.add("is-active");
-          CadetAudio.playPop();
-          if (markLab) CadetProgress.markLabUsed(DATA.chapterId);
-        });
+    // Dropdown switcher for Visual Labs & Sound Puzzles (clean on mobile & desktop)
+    function wireDropdown(selectId, sectionId, markLab) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      sel.addEventListener("change", () => {
+        const section = document.getElementById(sectionId);
+        section.querySelectorAll(".lab-panel").forEach((p) => p.classList.remove("is-active"));
+        const target = document.getElementById(sel.value);
+        if (target) target.classList.add("is-active");
+        CadetAudio.playPop();
+        CadetUI.renderMath(target);
+        if (markLab) CadetProgress.markLabUsed(DATA.chapterId);
       });
     }
-    wireTabGroup("[data-lab]", "lab", true);
-    wireTabGroup("[data-pz]", "pz", true);
+    wireDropdown("lab-dropdown", "step-labs", true);
+    wireDropdown("puzzle-dropdown", "step-puzzles", true);
 
     // Detective flip cards
     document.querySelectorAll("#clue-cards .clue-card").forEach((card) => {
