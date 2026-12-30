@@ -49,6 +49,7 @@
 
       const soundOn = state.soundEnabled !== false;
       const vMode = state.voiceMode || "girl";
+      const customV = state.customVoiceName || "";
 
       host.innerHTML = `
         <header class="topbar">
@@ -61,10 +62,13 @@
               <a class="nav-pill ${active === "home" ? "active-pill" : ""}" href="${root}/index.html">🏠 Home</a>
               <a class="nav-pill ${active === "dashboard" ? "active-pill" : ""}" href="${root}/dashboard.html">📊 Progress</a>
               <span class="nav-pill xp-pill" id="nav-xp-pill" title="Star XP earned">⭐ <strong id="nav-xp-val">${state.xp}</strong></span>
-              <select class="voice-select" id="nav-voice-select" aria-label="Choose reading voice" title="Choose reading voice">
-                <option value="girl" ${vMode === "girl" ? "selected" : ""}>👧 Girl Voice (Maya)</option>
-                <option value="boy" ${vMode === "boy" ? "selected" : ""}>👦 Boy Voice (Aarav)</option>
-                <option value="teacher" ${vMode === "teacher" ? "selected" : ""}>🧑 Teacher Voice</option>
+              <select class="voice-select" id="nav-voice-select" aria-label="Choose reading voice" title="Choose preset or any natural browser voice" style="max-width:225px;">
+                <optgroup label="Quick Kid Presets">
+                  <option value="preset:girl" ${vMode === "girl" ? "selected" : ""}>👧 Girl Voice (Maya)</option>
+                  <option value="preset:boy" ${vMode === "boy" ? "selected" : ""}>👦 Boy Voice (Aarav)</option>
+                  <option value="preset:teacher" ${vMode === "teacher" ? "selected" : ""}>🧑 Teacher Voice</option>
+                </optgroup>
+                <optgroup label="⭐ Natural &amp; Browser Voices" id="nav-browser-voices"></optgroup>
               </select>
               <button type="button" class="nav-pill ${soundOn ? "is-sound-on" : "is-muted"}" id="nav-sound-btn" aria-pressed="${!soundOn}" title="Mute or unmute all audio &amp; voice">
                 ${soundOn ? "🔊 Sound ON" : "🔇 Muted"}
@@ -95,20 +99,62 @@
         });
       });
 
-      // Voice picker
+      // Voice picker (presets + ALL installed Edge/Chrome Natural voices!)
       const voiceSelect = document.getElementById("nav-voice-select");
+      function populateVoices() {
+        const group = document.getElementById("nav-browser-voices");
+        if (!group || !window.CadetAudio || !window.CadetAudio.getSortedEnglishVoices) return;
+        const voices = window.CadetAudio.getSortedEnglishVoices();
+        if (!voices.length) {
+          group.innerHTML = `<option disabled>No extra browser voices found</option>`;
+          return;
+        }
+        const st = window.CadetProgress.getState();
+        group.innerHTML = voices.map((v) => {
+          const isNat = window.CadetAudio.isNaturalVoice(v);
+          const clean = v.name
+            .replace(/^Microsoft\s+/i, "")
+            .replace(/\s*-\s*English\s*/i, " ")
+            .replace(/\(Natural\)/i, "Natural");
+          const label = (isNat ? "⭐ " : "") + clean;
+          const val = "voice:" + v.name;
+          const sel = st.voiceMode === "custom" && st.customVoiceName === v.name ? "selected" : "";
+          return `<option value="${val.replace(/"/g, "&quot;")}" ${sel}>${label}</option>`;
+        }).join("");
+        if (st.voiceMode !== "custom") {
+          voiceSelect.value = "preset:" + (st.voiceMode || "girl");
+        }
+      }
+      populateVoices();
+      window.addEventListener("cadet:voices-loaded", populateVoices);
+      // Chrome/Edge sometimes load voices slightly after DOMContentLoaded
+      setTimeout(populateVoices, 500);
+      setTimeout(populateVoices, 1500);
+
       voiceSelect.addEventListener("change", () => {
-        if (window.CadetAudio) window.CadetAudio.previewVoice(voiceSelect.value);
+        const raw = voiceSelect.value;
+        if (!window.CadetAudio) return;
+        if (raw.startsWith("voice:")) {
+          window.CadetAudio.previewVoice("custom", raw.slice(6));
+        } else if (raw.startsWith("preset:")) {
+          window.CadetAudio.previewVoice(raw.slice(7), "");
+        } else {
+          window.CadetAudio.previewVoice(raw, "");
+        }
       });
 
       // Mute / Unmute button
       const soundBtn = document.getElementById("nav-sound-btn");
-      function syncAudioUI(on, vm) {
+      function syncAudioUI(on, vm, cName) {
         soundBtn.textContent = on ? "🔊 Sound ON" : "🔇 Muted";
         soundBtn.classList.toggle("is-sound-on", on);
         soundBtn.classList.toggle("is-muted", !on);
         soundBtn.setAttribute("aria-pressed", String(!on));
-        if (vm) voiceSelect.value = vm;
+        if (vm === "custom" && cName) {
+          voiceSelect.value = "voice:" + cName;
+        } else if (vm) {
+          voiceSelect.value = "preset:" + vm;
+        }
       }
 
       soundBtn.addEventListener("click", () => {
@@ -118,7 +164,7 @@
 
       window.addEventListener("cadet:audio-updated", (ev) => {
         if (ev.detail) {
-          syncAudioUI(ev.detail.soundEnabled, ev.detail.voiceMode);
+          syncAudioUI(ev.detail.soundEnabled, ev.detail.voiceMode, ev.detail.customVoiceName);
           window.CadetUI.syncInlineMuteButtons();
         }
       });
