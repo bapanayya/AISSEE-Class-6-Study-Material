@@ -293,15 +293,21 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Hero Banners ---------- */
 .hero {
-  background: linear-gradient(135deg, #1d63c4 0%, #2b82f6 52%, #0ea5e9 100%);
+  background: linear-gradient(125deg, #1d4ed8 0%, #2563eb 38%, #7c3aed 74%, #ec4899 100%);
   color: #fff;
   border-radius: var(--radius-lg);
   padding: 2rem;
   margin: 1rem 0 1.5rem;
-  box-shadow: 0 12px 30px rgba(29, 99, 196, 0.22);
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.26);
   position: relative;
   overflow: hidden;
 }
+
+/* Cheerful rainbow top stripes for stat cards */
+#home-stats > .card:nth-child(1) { border-top: 6px solid #f59e0b; background: linear-gradient(180deg, #fffbeb, #fff); }
+#home-stats > .card:nth-child(2) { border-top: 6px solid #2563eb; background: linear-gradient(180deg, #eff6ff, #fff); }
+#home-stats > .card:nth-child(3) { border-top: 6px solid #16a34a; background: linear-gradient(180deg, #f0fdf4, #fff); }
+#home-stats > .card:nth-child(4) { border-top: 6px solid #e11d48; background: linear-gradient(180deg, #fff1f2, #fff); }
 
 .hero::after {
   content: "";
