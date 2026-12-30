@@ -4,7 +4,10 @@
    ========================================================= */
 (function () {
   let audioCtx = null;
+  let masterGain = null;
+  let compressor = null;
   let cachedVoices = [];
+  const VOLUME_BOOST = 3.0; // 300% volume boost with gentle limiter to prevent clipping
 
   function loadVoices() {
     if ("speechSynthesis" in window) {
@@ -20,11 +23,26 @@
     if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       audioCtx = new Ctx();
+      compressor = audioCtx.createDynamicsCompressor();
+      compressor.threshold.value = -10;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 6;
+      compressor.attack.value = 0.002;
+      compressor.release.value = 0.12;
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = VOLUME_BOOST;
+      masterGain.connect(compressor);
+      compressor.connect(audioCtx.destination);
     }
     if (audioCtx && audioCtx.state === "suspended") {
       audioCtx.resume().catch(() => {});
     }
     return audioCtx;
+  }
+
+  function getOut() {
+    getCtx();
+    return masterGain || (audioCtx && audioCtx.destination);
   }
 
   function isEnabled() {
@@ -82,7 +100,7 @@
     gain.gain.linearRampToValueAtTime(volume, t0 + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(getOut());
     osc.start(t0);
     osc.stop(t0 + duration + 0.03);
   }
@@ -113,13 +131,17 @@
 
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(getOut());
     src.start(t0);
   }
 
   window.CadetAudio = {
     isEnabled,
     getVoiceMode,
+
+    warmUp() {
+      if (isEnabled()) getCtx();
+    },
 
     enableSound() {
       if (window.CadetProgress) window.CadetProgress.setSoundEnabled(true);
@@ -233,6 +255,7 @@
       const mode = overrideMode || getVoiceMode();
       const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
       const utter = new SpeechSynthesisUtterance(clean);
+      utter.volume = 1.0; // Max browser speech volume
       const voice = pickVoice(mode);
       if (voice) {
         utter.voice = voice;
