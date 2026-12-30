@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LCM &amp; HCF — Junior Cadet Academy (AISSEE Class 6 Math)</title>
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/interactives.css" />
+  <link rel="stylesheet" href="../assets/css/print.css" />
+  <!-- KaTeX for crisp Mathematics rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="cadet-navbar"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>›</span>
+      <span>Mathematics</span>
+      <span>›</span>
+      <strong>LCM &amp; HCF</strong>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badges" style="margin-bottom:0.7rem;">
+        <span class="tag tag-white">📐 Mathematics · Chapter 1</span>
+        <span class="tag tag-white">🎨 Realistic SVG Visuals &amp; Trees</span>
+        <span class="tag tag-white">🔊 Sound Puzzles Included</span>
+        <span class="tag tag-white">🏅 Badge: Factor Master</span>
+      </div>
+      <h1>LCM &amp; HCF Explorer</h1>
+      <p>Master <strong>Least Common Multiple</strong> and <strong>Highest Common Factor</strong> with deep step-by-step explanations, animated marching cadets, brass bells, ribbon cutting, Factor Trees, Venn Diagrams, sound puzzles, and 15 AISSEE MCQs!</p>
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;" class="no-print">
+        <button type="button" class="btn btn-gold" data-goto-section="step-labs">🔬 Open 6 Visual Labs</button>
+        <button type="button" class="btn btn-purple" data-goto-section="step-puzzles">🎮 Play Sound Puzzles</button>
+        <button type="button" class="btn btn-outline" style="background:#fff;color:#1d63c4;border:none;" data-goto-section="step-quiz">📝 15-MCQ Quiz</button>
+      </div>
+    </section>
+
+    <!-- 7-Step Smooth Section Navigation Bar -->
+    <nav class="mission-steps" aria-label="Lesson steps">
+      <button type="button" class="step-tab is-active" data-goto-section="step-fm">
+        <span class="step-num">1</span>
+        <span>Factors &amp; Multiples<small>How to calculate them</small></span>
+      </button>
+      <button type="button" class="step-tab" data-goto-section="step-lcm">
+        <span class="step-num">2</span>
+        <span>LCM Topic<small>Story, methods &amp; tricks</small></span>
+      </button>
+      <button type="button" class="step-tab" data-goto-section="step-hcf">
+        <span class="step-num">3</span>
+        <span>HCF Topic<small>Methods, rules &amp; clues</small></span>
+      </button>
+      <button type="button" class="step-tab" data-goto-section="step-labs">
+        <span class="step-num">4</span>
+        <span>Visual Labs (6)<small>Arcs, Trees, Venn</small></span>
+      </button>
+      <button type="button" class="step-tab" data-goto-section="step-puzzles">
+        <span class="step-num">5</span>
+        <span>Sound Puzzles (3)<small>Bells, Ribbons, Match</small></span>
+      </button>
+      <button type="button" class="step-tab" data-goto-section="step-quick">
+        <span class="step-num">6</span>
+        <span>Quick Check<small>4 warm-up questions</small></span>
+      </button>
+      <button type="button" class="step-tab" data-goto-section="step-quiz">
+        <span class="step-num">7</span>
+        <span>Cadet Quiz<small>15 MCQs &amp; Badge</small></span>
+      </button>
+    </nav>
+    <div style="display:flex;justify-content:flex-end;margin:-0.9rem 0 1rem;" class="no-print">
+      <button type="button" class="nav-pill" id="toggle-all-sections">📄 Show All Topics</button>
+    </div>
+
+    <!-- ===================================================
+         STEP 1: FACTORS & MULTIPLES (HOW TO CALCULATE THEM)
+         =================================================== -->
+    <section id="step-fm" class="lesson-section card">
+      <div class="section-head">
+        <div>
+          <h2>Step 1 · How Factors &amp; Multiples Are Calculated</h2>
+          <p>Before learning LCM and HCF, let's master the exact steps to calculate <strong>Factors</strong> and <strong>Multiples</strong>!</p>
+        </div>
+        <span class="audio-btn-group no-print">
+          <button type="button" class="speak-btn" id="read-fm-btn">🔊 Read</button>
+          <button type="button" class="mute-inline-btn" data-mute-toggle>🔇 Mute</button>
+        </span>
+      </div>
+
+      <div class="grid grid-2" id="fm-text" style="margin-bottom:1.15rem;">
+        <!-- HOW TO CALCULATE FACTORS -->
+        <div class="concept-card is-hcf">
+          <span class="tag tag-sky" style="margin-bottom:0.45rem;">PART A · Factors Divide Evenly</span>
+          <h3>How to Calculate Factors of a Number</h3>
+          <p style="margin:0.25rem 0 0.65rem;">A <strong>factor</strong> divides the given number completely with <strong>remainder $0$</strong>. Follow the <strong>Factor Pair Test</strong>:</p>
+          <div class="method-step"><strong>Step 1:</strong> Start testing division from $1, 2, 3, 4\ldots$</div>
+          <div class="method-step"><strong>Step 2:</strong> Whenever a division is exact (no remainder), write down <em>both</em> numbers as a pair!</div>
+          <div class="method-step green"><strong>Step 3:</strong> Stop as soon as the pair repeats (or passes $\sqrt{N}$). List all numbers in order!</div>
+          <div class="card-soft" style="margin-top:0.75rem;background:#fff;">
+            <strong>Worked Example — Find all factors of $12$:</strong>
+            <div style="margin-top:0.35rem;line-height:1.7;">
+              • $12 \div 1 = 12 \;\Rightarrow$ Pair $(1, 12)$ ✅<br />
+              • $12 \div 2 = 6 \;\Rightarrow$ Pair $(2, 6)$ ✅<br />
+              • $12 \div 3 = 4 \;\Rightarrow$ Pair $(3, 4)$ ✅<br />
+              • $12 \div 4 = 3 \;\Rightarrow$ <em>Repeated! STOP here.</em><br />
+              <strong>Factors of $12$:</strong> $1, 2, 3, 4, 6, 12$ (always finite!)
+            </div>
+          </div>
+        </div>
+
+        <!-- HOW TO CALCULATE MULTIPLES -->
+        <div class="concept-card is-lcm">
+          <span class="tag tag-green" style="margin-bottom:0.45rem;">PART B · Multiples Are Times-Tables</span>
+          <h3>How to Calculate Multiples of a Number</h3>
+          <p style="margin:0.25rem 0 0.65rem;">A <strong>multiple</strong> is what you get when you <strong>multiply</strong> the number by counting numbers $1, 2, 3, 4, 5\ldots$</p>
+          <div class="method-step green"><strong>Step 1:</strong> Take your starting number $N$.</div>
+          <div class="method-step green"><strong>Step 2:</strong> Multiply it by $1, 2, 3, 4, 5\ldots$ (or keep skip-counting by $+N$).</div>
+          <div class="method-step gold"><strong>Step 3:</strong> Multiples go on <strong>forever</strong> ($\infty$), so exams always ask for the first few or the <em>smallest</em> common one!</div>
+          <div class="card-soft" style="margin-top:0.75rem;background:#fff;">
+            <strong>Worked Example — First 6 multiples of $12$:</strong>
+            <div style="margin-top:0.35rem;line-height:1.7;">
+              • $12 \times 1 = \mathbf{12}$<br />
+              • $12 \times 2 = \mathbf{24}$<br />
+              • $12 \times 3 = \mathbf{36}$<br />
+              • $12 \times 4 = \mathbf{48}$<br />
+              • $12 \times 5 = \mathbf{60}$<br />
+              • $12 \times 6 = \mathbf{72}$<br />
+              <strong>Multiples of $12$:</strong> $12, 24, 36, 48, 60, 72\ldots$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FACTOR PAIR & MULTIPLE CALCULATOR -->
+      <div class="card-soft" style="background:#fff;border:2px solid var(--sky);margin-bottom:1.15rem;">
+        <h3 style="margin-bottom:0.35rem;">🧪 Try It! Factor Pair &amp; Multiple Explorer</h3>
+        <div class="lab-controls" style="margin-bottom:0.85rem;">
+          <div class="slider-control">
+            <label for="fm-num">Pick any number $N$ <span class="num-badge num-a" id="fm-num-val">12</span></label>
+            <input type="range" id="fm-num" min="2" max="48" value="12" />
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" class="no-print">
+            <button type="button" class="btn btn-outline btn-sm" data-fm-preset="12">12</button>
+            <button type="button" class="btn btn-outline btn-sm" data-fm-preset="18">18</button>
+            <button type="button" class="btn btn-outline btn-sm" data-fm-preset="24">24</button>
+            <button type="button" class="btn btn-outline btn-sm" data-fm-preset="36">36</button>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="concept-card is-hcf">
+            <strong style="display:block;margin-bottom:0.4rem;">Exact Division Pairs (Factors of <span id="fm-ftitle">12</span>):</strong>
+            <div id="fm-pairs-out" style="line-height:1.75;"></div>
+            <div style="margin-top:0.5rem;"><strong>All Factors:</strong> <span id="fm-factors-list"></span></div>
+          </div>
+          <div class="concept-card is-lcm">
+            <strong style="display:block;margin-bottom:0.4rem;">First 8 Multiples of <span id="fm-mtitle">12</span>:</strong>
+            <div id="fm-multiples-out" style="line-height:1.75;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Comparison Table -->
+      <h3 style="margin-bottom:0.45rem;">📊 Factors vs Multiples at a Glance</h3>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.95rem;background:#fff;border:2px solid var(--border);border-radius:12px;overflow:hidden;">
+          <thead>
+            <tr style="background:var(--sky-soft);border-bottom:2px solid var(--border-strong);text-align:left;">
+              <th style="padding:0.65rem 0.9rem;">Feature</th>
+              <th style="padding:0.65rem 0.9rem;">Factors (for HCF)</th>
+              <th style="padding:0.65rem 0.9rem;">Multiples (for LCM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:0.6rem 0.9rem;font-weight:700;">How to find</td>
+              <td style="padding:0.6rem 0.9rem;">Divide evenly ($N \div k$, remainder $0$)</td>
+              <td style="padding:0.6rem 0.9rem;">Multiply ($N \times 1, N \times 2, N \times 3\ldots$)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:0.6rem 0.9rem;font-weight:700;">Size compared to $N$</td>
+              <td style="padding:0.6rem 0.9rem;">Always $\le N$ (smaller or equal)</td>
+              <td style="padding:0.6rem 0.9rem;">Always $\ge N$ (bigger or equal)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:0.6rem 0.9rem;font-weight:700;">How many exist?</td>
+              <td style="padding:0.6rem 0.9rem;"><strong>Finite</strong> (you can count them all)</td>
+              <td style="padding:0.6rem 0.9rem;"><strong>Infinite</strong> (goes on forever!)</td>
+            </tr>
+            <tr>
+              <td style="padding:0.6rem 0.9rem;font-weight:700;">Always starts with</td>
+              <td style="padding:0.6rem 0.9rem;">$1$ (and ends with $N$)</td>
+              <td style="padding:0.6rem 0.9rem;">$N$ itself ($N \times 1 = N$)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-nav-bar no-print">
+        <span></span>
+        <button type="button" class="btn btn-primary" data-goto-section="step-lcm">Next: LCM Topic ➡</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 2: DEDICATED LCM TOPIC
+         =================================================== -->
+    <section id="step-lcm" class="lesson-section card">
+      <div class="section-head">
+        <div>
+          <h2>Step 2 · LCM — Least Common Multiple</h2>
+          <p>The <strong>smallest positive number</strong> that is a multiple of (divisible by) all given numbers!</p>
+        </div>
+        <span class="audio-btn-group no-print">
+          <button type="button" class="speak-btn" id="read-story-btn">🔊 Read Story</button>
+          <button type="button" class="mute-inline-btn" data-mute-toggle>🔇 Mute</button>
+        </span>
+      </div>
+
+      <!-- Realistic Animated Marching Cadets Story Stage -->
+      <div class="story-box" id="story-text">
+        <p style="margin:0 0 0.7rem;">
+          <strong>Story Time — The Two Marching Cadets &amp; Drumbeats:</strong><br />
+          Cadet <strong>Aarav</strong> takes one drum-step every <strong>$4$ seconds</strong> ($4, 8, \mathbf{12}, 16, 20, \mathbf{24}\ldots$).
+          Cadet <strong>Maya</strong> takes one drum-step every <strong>$6$ seconds</strong> ($6, \mathbf{12}, 18, \mathbf{24}\ldots$).
+          Press <strong>March!</strong> below to watch and hear them stomp together for the very first time at <strong>$12$ seconds</strong> — so $\text{LCM}(4, 6) = \mathbf{12}$!
+        </p>
+
+        <div class="scene-stage no-print" style="margin-top:0.5rem;">
+          <svg id="march-svg" viewBox="0 0 760 155" width="760" height="155" role="img" aria-label="Animated marching cadets number line showing LCM at 12">
+            <!-- Clouds -->
+            <ellipse cx="110" cy="28" rx="34" ry="12" fill="#ffffff" opacity="0.9"/>
+            <ellipse cx="132" cy="24" rx="22" ry="10" fill="#ffffff" opacity="0.9"/>
+            <ellipse cx="590" cy="24" rx="40" ry="13" fill="#ffffff" opacity="0.88"/>
+            <!-- Sun -->
+            <circle cx="695" cy="34" r="22" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>
+            <!-- Track line -->
+            <rect x="36" y="108" width="688" height="12" rx="6" fill="#cbd5e1" stroke="#0a1628" stroke-width="1.5"/>
+            <!-- Tick marks 0..12 generated by JS -->
+            <g id="march-ticks"></g>
+            <!-- Goal Flag at 12 -->
+            <line x1="680" y1="54" x2="680" y2="112" stroke="#15803d" stroke-width="4"/>
+            <polygon points="680,54 720,66 680,78" fill="#22c55e"/>
+            <text x="680" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">LCM = 12!</text>
+            <!-- Cadet A (Blue) -->
+            <g id="cadet-a" class="cadet-avatar" transform="translate(56, 38)">
+              <circle cx="0" cy="14" r="11" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>
+              <path d="M-12 10 Q0 -4 12 10 Z" fill="#1d4ed8"/>
+              <rect x="-12" y="9" width="24" height="4" rx="2" fill="#1e3a8a"/>
+              <rect x="-10" y="25" width="20" height="22" rx="6" fill="#2563eb"/>
+              <rect x="-10" y="37" width="20" height="4" fill="#fbbf24"/>
+              <rect x="-26" y="-12" width="52" height="14" rx="7" fill="#1d4ed8"/>
+              <text x="0" y="-1" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Aarav (4)</text>
+            </g>
+            <!-- Cadet B (Purple) -->
+            <g id="cadet-b" class="cadet-avatar" transform="translate(56, 62)">
+              <circle cx="0" cy="14" r="10.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.8"/>
+              <path d="M-11 10 Q0 -3 11 10 Z" fill="#6d28d9"/>
+              <rect x="-11" y="9" width="22" height="4" rx="2" fill="#4c1d95"/>
+              <rect x="-9.5" y="24.5" width="19" height="20" rx="6" fill="#7c3aed"/>
+              <rect x="-9.5" y="35" width="19" height="4" fill="#fde047"/>
+              <rect x="-25" y="-11" width="50" height="13" rx="6.5" fill="#6d28d9"/>
+              <text x="0" y="-1" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Maya (6)</text>
+            </g>
+          </svg>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;margin-top:0.5rem;">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="march-play-btn">🥁 March With Drumbeats!</button>
+              <button type="button" class="btn btn-outline btn-sm" id="march-reset-btn">↺ Reset</button>
+              <button type="button" class="mute-inline-btn" data-mute-toggle>🔇 Mute</button>
+            </div>
+            <span id="march-status" class="tag tag-sky">Time: 0 s · Ready to march!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Methods Specifically for LCM -->
+      <h3 style="margin-bottom:0.45rem;">📖 3 Methods to Find $\text{LCM}$ (Example: $12$ and $18$)</h3>
+      <div class="grid grid-3" style="margin-bottom:1.15rem;">
+        <div class="method-card">
+          <span class="tag tag-green" style="align-self:flex-start;">Method 1 · Listing Multiples</span>
+          <h4>Write Both Tables</h4>
+          <div class="method-step green"><strong>Multiples of $12$:</strong> $12, 24, \mathbf{36}, 48, 60, \mathbf{72}\ldots$</div>
+          <div class="method-step green"><strong>Multiples of $18$:</strong> $18, \mathbf{36}, 54, \mathbf{72}\ldots$</div>
+          <div class="method-step gold"><strong>Common:</strong> $36, 72\ldots$<br><strong>Least (first):</strong> $\text{LCM} = \mathbf{36}$</div>
+        </div>
+        <div class="method-card">
+          <span class="tag tag-purple" style="align-self:flex-start;">Method 2 · Prime Powers</span>
+          <h4>Pick HIGHEST Powers</h4>
+          <div class="method-step purple">$12 = 2^2 \times 3^1$</div>
+          <div class="method-step purple">$18 = 2^1 \times 3^2$</div>
+          <div class="method-step gold">Take <strong>every</strong> prime with its <strong>biggest</strong> power:<br>$2^2 \times 3^2 = 4 \times 9 = \mathbf{36}$</div>
+        </div>
+        <div class="method-card">
+          <span class="tag tag-sky" style="align-self:flex-start;">Method 3 · Division Ladder</span>
+          <h4>Multiply ALL Divisors</h4>
+          <div class="method-step">
+            <span style="font-family:monospace;font-size:0.95rem;">
+              2 | 12, 18<br>
+              3 |  6,  9<br>
+              2 |  2,  3<br>
+              3 |  1,  3<br>
+                |  1,  1
+            </span>
+          </div>
+          <div class="method-step gold">$\text{LCM} = 2 \times 3 \times 2 \times 3 = \mathbf{36}$</div>
+        </div>
+      </div>
+
+      <!-- LCM Shortcuts & Exam Traps -->
+      <div class="rule-box" style="margin-bottom:1.15rem;">
+        <h3 style="margin-bottom:0.45rem;">⭐ LCM Shortcuts &amp; Clue Words</h3>
+        <div class="grid grid-3">
+          <div style="background:#fff;border-radius:12px;padding:0.75rem 0.9rem;border:1px solid #f7d070;">
+            <strong>LCM Clue Words:</strong><br />
+            <em>smallest, least, minimum, ring together again, flash together, meet next time</em>.<br />
+            Size check: $\text{LCM} \ge \text{biggest number}$!
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:0.75rem 0.9rem;border:1px solid #f7d070;">
+            <strong>LCM of Fractions:</strong>
+            $$\text{LCM} = \frac{\text{LCM(numerators)}}{\text{HCF(denominators)}}$$
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:0.75rem 0.9rem;border:1px solid #f7d070;">
+            <strong>LCM Remainder Trick:</strong><br />
+            <em>Smallest # leaving remainder $R$</em>:<br />
+            $$\text{Answer} = \text{LCM} + R$$
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="trap-card">
+          <h4>⚠️ LCM Trap 1: Just Multiplying $A \times B$</h4>
+          <p style="margin:0;font-size:0.92rem;">For $6$ and $8$, multiplying gives $48$, which is <em>not</em> the smallest common multiple!</p>
+          <div class="trap-fix">✅ Fix: Always check smaller multiples first! $\text{LCM}(6, 8) = 24$.</div>
+        </div>
+        <div class="trap-card">
+          <h4>⚠️ LCM Trap 2: Subtracting Remainder $R$</h4>
+          <p style="margin:0;font-size:0.92rem;">Always <strong>ADD</strong> $R$ after finding the $\text{LCM}$, then double-check by dividing once!</p>
+          <div class="trap-fix">✅ Example: $\text{LCM}(6, 8, 12) + 5 = 24 + 5 = 29$ ($29 \div 6 = 4\text{ R }5$ ✓).</div>
+        </div>
+      </div>
+
+      <div class="section-nav-bar no-print">
+        <button type="button" class="btn btn-outline" data-goto-section="step-fm">⬅ Prev: Factors &amp; Multiples</button>
+        <button type="button" class="btn btn-primary" data-goto-section="step-hcf">Next: HCF Topic ➡</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 3: DEDICATED HCF TOPIC & GOLDEN RULE
+         =================================================== -->
+    <section id="step-hcf" class="lesson-section card">
+      <div class="section-head">
+        <div>
+          <h2>Step 3 · HCF — Highest Common Factor (GCD)</h2>
+          <p>The <strong>biggest number</strong> that divides two or more numbers evenly with <strong>remainder $0$</strong>!</p>
+        </div>
+        <span class="tag tag-sky">Also called GCD</span>
+      </div>
+
+      <div class="story-box" style="border-left-color:var(--sky);">
+        <p style="margin:0;">
+          <strong>Real-Life Picture — The Ribbon Tailor:</strong><br />
+          A tailor has a <strong>$12\text{ cm}$ blue ribbon</strong> and an <strong>$18\text{ cm}$ purple ribbon</strong>. She wants to cut both into equal pieces of the <strong>longest possible length</strong> with <em>zero waste</em>.
+          She can cut them into $1\text{ cm}, 2\text{ cm}, 3\text{ cm},$ or $6\text{ cm}$ pieces — the <strong>longest</strong> is $6\text{ cm}$! So $\text{HCF}(12, 18) = \mathbf{6\text{ cm}}$!
+        </p>
+      </div>
+
+      <!-- 3 Methods Specifically for HCF -->
+      <h3 style="margin-bottom:0.45rem;">📖 3 Methods to Find $\text{HCF}$ (Example: $12$ and $18$)</h3>
+      <div class="grid grid-3" style="margin-bottom:1.15rem;">
+        <div class="method-card">
+          <span class="tag tag-sky" style="align-self:flex-start;">Method 1 · Listing Factors</span>
+          <h4>Find Shared Factors</h4>
+          <div class="method-step"><strong>Factors of $12$:</strong> $1, 2, 3, 4, \mathbf{6}, 12$</div>
+          <div class="method-step"><strong>Factors of $18$:</strong> $1, 2, 3, \mathbf{6}, 9, 18$</div>
+          <div class="method-step green"><strong>Common:</strong> $1, 2, 3, 6$<br><strong>Highest (biggest):</strong> $\text{HCF} = \mathbf{6}$</div>
+        </div>
+        <div class="method-card">
+          <span class="tag tag-purple" style="align-self:flex-start;">Method 2 · Prime Powers</span>
+          <h4>Pick LOWEST Common Powers</h4>
+          <div class="method-step purple">$12 = 2^2 \times 3^1$</div>
+          <div class="method-step purple">$18 = 2^1 \times 3^2$</div>
+          <div class="method-step green">Take <strong>only common</strong> primes with their <strong>smallest</strong> power:<br>$2^1 \times 3^1 = \mathbf{6}$</div>
+        </div>
+        <div class="method-card">
+          <span class="tag tag-green" style="align-self:flex-start;">Method 3 · Division Ladder</span>
+          <h4>Multiply ★ Common Divisors</h4>
+          <div class="method-step">
+            <span style="font-family:monospace;font-size:0.95rem;">
+              <strong>2★</strong> | 12, 18 <em>(divides BOTH!)</em><br>
+              <strong>3★</strong> |  6,  9 <em>(divides BOTH!)</em><br>
+                 |  2,  3 <em>(stop — no common!)</em>
+            </span>
+          </div>
+          <div class="method-step green">$\text{HCF} = 2 \times 3 = \mathbf{6}$</div>
+        </div>
+      </div>
+
+      <!-- HCF Shortcuts & Golden Rule -->
+      <div class="rule-box" style="margin-bottom:1.15rem;">
+        <h3 style="margin-bottom:0.45rem;">⭐ Golden Rule Connecting HCF &amp; LCM</h3>
+        <div class="big-formula">$$\text{HCF}(A, B) \times \text{LCM}(A, B) = A \times B$$</div>
+        <p style="margin:0.5rem 0 0.7rem;font-size:0.94rem;">
+          Check for $12$ and $18$: $\text{HCF} \times \text{LCM} = 6 \times 36 = 216$, and $12 \times 18 = 216$!
+          <em>⚠️ Works for exactly TWO numbers only.</em>
+        </p>
+        <div class="grid grid-3">
+          <div style="background:#fff;border-radius:12px;padding:0.75rem 0.9rem;border:1px solid #f7d070;">
+            <strong>HCF Clue Words:</strong><br />
+            <em>greatest, largest, longest, maximum, cut equally, measure exactly</em>.<br />
+            Size check: $\text{HCF} \le \text{smallest number}$!
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:0.75rem 0.9rem;border:1px solid #f7d070;">
+            <strong>HCF of Fractions:</strong>
+            $$\text{HCF} = \frac{\text{HCF(numerators)}}{\text{LCM(denominators)}}$$
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:0.75rem 0.9rem;border:1px solid #f7d070;">
+            <strong>HCF Remainder &amp; Co-Prime:</strong><br />
+            • <em>Greatest # leaving $R$</em>: subtract $R$ first $\rightarrow \text{HCF}$.<br />
+            • <em>Co-prime numbers</em> (like $7, 8$): $\text{HCF} = 1$!
+          </div>
+        </div>
+      </div>
+
+      <!-- Detective Flip Cards -->
+      <h3 style="margin-bottom:0.45rem;">🕵️ LCM or HCF Detective — Tap to Reveal!</h3>
+      <div class="flip-grid" id="clue-cards">
+        <button type="button" class="clue-card" data-kind="lcm">
+          <div class="clue-q">🔔 Two temple bells ring every $8\text{ min}$ and $12\text{ min}$. When will they ring <em>together again</em>?</div>
+          <div class="clue-prompt">Tap to reveal →</div>
+          <div class="clue-ans"><span class="tag tag-green">Use LCM</span><br />"Together again" means first shared jump: $\text{LCM}(8, 12) = \mathbf{24\text{ min}}$.</div>
+        </button>
+        <button type="button" class="clue-card" data-kind="hcf">
+          <div class="clue-q">📏 Find the <em>longest tape</em> that can measure $18\text{ m}$ and $24\text{ m}$ rods exactly.</div>
+          <div class="clue-prompt">Tap to reveal →</div>
+          <div class="clue-ans"><span class="tag tag-sky">Use HCF</span><br />"Longest" divisor that fits evenly: $\text{HCF}(18, 24) = \mathbf{6\text{ m}}$.</div>
+        </button>
+        <button type="button" class="clue-card" data-kind="lcm">
+          <div class="clue-q">🔢 What is the <em>smallest number</em> divisible by $5, 10,$ and $15$?</div>
+          <div class="clue-prompt">Tap to reveal →</div>
+          <div class="clue-ans"><span class="tag tag-green">Use LCM</span><br />"Smallest divisible by…" means $\text{LCM}(5, 10, 15) = \mathbf{30}$.</div>
+        </button>
+        <button type="button" class="clue-card" data-kind="hcf">
+          <div class="clue-q">🍎 Pack $20$ apples and $30$ oranges into equal baskets with the <em>largest</em> number per basket.</div>
+          <div class="clue-prompt">Tap to reveal →</div>
+          <div class="clue-ans"><span class="tag tag-sky">Use HCF</span><br />Equal sharing with maximum size: $\text{HCF}(20, 30) = \mathbf{10}$ per basket.</div>
+        </button>
+      </div>
+
+      <div class="section-nav-bar no-print">
+        <button type="button" class="btn btn-outline" data-goto-section="step-lcm">⬅ Prev: LCM Topic</button>
+        <button type="button" class="btn btn-primary" data-goto-section="step-labs">Next: Visual Labs (6) ➡</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 2: SIX VISUAL DISCOVERY LABS
+         =================================================== -->
+    <section id="step-labs" class="lesson-section card">
+      <div class="section-head">
+        <div>
+          <h2>Step 2 · 6 Visual Discovery Labs</h2>
+          <p>Explore LCM &amp; HCF in six different visual ways—number arcs, grids, bubbles, trees, Venn circles &amp; ladders!</p>
+        </div>
+        <span class="tag tag-purple">+10 Star XP for exploring</span>
+      </div>
+
+      <div class="lab-tabs no-print" role="tablist" aria-label="Choose a visual lab">
+        <button type="button" class="lab-tab is-active" data-lab="lab-arcs" role="tab">🦘 Leap Arcs</button>
+        <button type="button" class="lab-tab" data-lab="lab-lcm" role="tab">🐸 Multiple Grid</button>
+        <button type="button" class="lab-tab" data-lab="lab-hcf" role="tab">🫧 Factor Bubbles</button>
+        <button type="button" class="lab-tab" data-lab="lab-tree" role="tab">🌳 Factor Tree</button>
+        <button type="button" class="lab-tab" data-lab="lab-venn" role="tab">⭕ Venn Diagram</button>
+        <button type="button" class="lab-tab" data-lab="lab-ladder" role="tab">🪜 Division Ladder</button>
+      </div>
+
+      <!-- LAB A: SVG LEAP ARCS NUMBER LINE -->
+      <div id="lab-arcs" class="lab-panel is-active">
+        <h3 class="print-only">Lab: Number-Line Leap Arcs</h3>
+        <div class="lab-controls">
+          <div class="slider-control">
+            <label for="arc-a">Blue Jumper step <span class="num-badge num-a" id="arc-a-val">3</span></label>
+            <input type="range" id="arc-a" min="2" max="9" value="3" />
+          </div>
+          <div class="slider-control">
+            <label for="arc-b">Purple Jumper step <span class="num-badge num-b" id="arc-b-val">4</span></label>
+            <input type="range" id="arc-b" min="2" max="9" value="4" />
+          </div>
+          <span class="audio-btn-group no-print">
+            <button type="button" class="btn btn-gold btn-sm" id="arc-sound-btn">🔊 Sound Jump!</button>
+            <button type="button" class="mute-inline-btn" data-mute-toggle>🔇 Mute</button>
+          </span>
+        </div>
+        <div class="svg-canvas-wrap" id="arc-svg-host"></div>
+        <div class="stat-strip">
+          <div class="stat-box highlight-green">
+            <div class="stat-label">Arcs Meet First At (LCM)</div>
+            <div class="stat-value" id="arc-lcm-out">12</div>
+          </div>
+          <div class="stat-box highlight-blue">
+            <div class="stat-label">Blue Jumps Needed</div>
+            <div class="stat-value" id="arc-aj-out">4</div>
+          </div>
+          <div class="stat-box highlight-gold">
+            <div class="stat-label">Purple Jumps Needed</div>
+            <div class="stat-value" id="arc-bj-out">3</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB B: MULTIPLE HOPPER GRID -->
+      <div id="lab-lcm" class="lab-panel">
+        <h3 class="print-only">Lab: Multiple Hopper Grid</h3>
+        <div class="lab-controls">
+          <div class="slider-control">
+            <label for="lcm-a">Cadet A step size <span class="num-badge num-a" id="lcm-a-val">4</span></label>
+            <input type="range" id="lcm-a" min="2" max="12" value="4" />
+          </div>
+          <div class="slider-control">
+            <label for="lcm-b">Cadet B step size <span class="num-badge num-b" id="lcm-b-val">6</span></label>
+            <input type="range" id="lcm-b" min="2" max="12" value="6" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;font-size:0.84rem;font-weight:700;">
+          <span class="tag tag-sky">Blue = Multiple of A</span>
+          <span class="tag tag-purple">Purple = Multiple of B</span>
+          <span class="tag tag-gold">Gold = Common Multiple</span>
+          <span class="tag tag-green">Green = LCM</span>
+        </div>
+        <div class="number-grid" id="lcm-grid"></div>
+        <div class="stat-strip">
+          <div class="stat-box highlight-green">
+            <div class="stat-label">LCM (First Meet)</div>
+            <div class="stat-value" id="lcm-out">12</div>
+          </div>
+          <div class="stat-box highlight-blue">
+            <div class="stat-label">HCF</div>
+            <div class="stat-value" id="lcm-hcf-out">2</div>
+          </div>
+          <div class="stat-box highlight-gold">
+            <div class="stat-label">Common Multiples</div>
+            <div class="stat-value" id="lcm-commons-out" style="font-size:1.15rem;padding-top:0.25rem;">12, 24, 36, 48, 60</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB C: FACTOR BUBBLES -->
+      <div id="lab-hcf" class="lab-panel">
+        <h3 class="print-only">Lab: Factor Bubbles (HCF)</h3>
+        <div class="lab-controls">
+          <div class="slider-control">
+            <label for="hcf-a">First Number (A) <span class="num-badge num-a" id="hcf-a-val">18</span></label>
+            <input type="range" id="hcf-a" min="4" max="60" value="18" />
+          </div>
+          <div class="slider-control">
+            <label for="hcf-b">Second Number (B) <span class="num-badge num-b" id="hcf-b-val">24</span></label>
+            <input type="range" id="hcf-b" min="4" max="60" value="24" />
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card-soft">
+            <strong>Factors of <span id="fa-title">18</span></strong>
+            <div class="bubble-row" id="fa-bubbles"></div>
+          </div>
+          <div class="card-soft">
+            <strong>Factors of <span id="fb-title">24</span></strong>
+            <div class="bubble-row" id="fb-bubbles"></div>
+          </div>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-box highlight-gold">
+            <div class="stat-label">Shared Factors</div>
+            <div class="stat-value" id="fc-out" style="font-size:1.2rem;padding-top:0.25rem;">1, 2, 3, 6</div>
+          </div>
+          <div class="stat-box highlight-blue">
+            <div class="stat-label">HCF (Biggest Shared)</div>
+            <div class="stat-value" id="fhcf-out">6</div>
+          </div>
+          <div class="stat-box highlight-green">
+            <div class="stat-label">Co-Prime?</div>
+            <div class="stat-value" id="fcoprime-out" style="font-size:1.15rem;padding-top:0.3rem;">No</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB D: INTERACTIVE PRIME FACTOR TREE -->
+      <div id="lab-tree" class="lab-panel">
+        <h3 class="print-only">Lab: Interactive Prime Factor Tree</h3>
+        <div class="lab-controls">
+          <div class="slider-control">
+            <label for="tree-num">Pick any number to split into primes <span class="num-badge num-a" id="tree-num-val">36</span></label>
+            <input type="range" id="tree-num" min="4" max="96" value="36" />
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" class="no-print">
+            <button type="button" class="btn btn-outline btn-sm" data-tree-preset="24">24</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tree-preset="36">36</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tree-preset="60">60</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tree-preset="72">72</button>
+          </div>
+        </div>
+        <div class="svg-canvas-wrap" id="tree-svg-host"></div>
+        <div class="stat-strip">
+          <div class="stat-box highlight-green">
+            <div class="stat-label">Prime Factorization (Leaves)</div>
+            <div class="stat-value" id="tree-expr" style="font-size:1.25rem;padding-top:0.2rem;">2 × 2 × 3 × 3</div>
+          </div>
+          <div class="stat-box highlight-blue">
+            <div class="stat-label">Power Form</div>
+            <div class="stat-value" id="tree-pow" style="font-size:1.25rem;padding-top:0.2rem;">2² × 3²</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB E: INTERACTIVE PRIME-FACTOR VENN DIAGRAM -->
+      <div id="lab-venn" class="lab-panel">
+        <h3 class="print-only">Lab: Prime-Factor Venn Diagram</h3>
+        <div class="lab-controls">
+          <div class="slider-control">
+            <label for="venn-a">Circle A <span class="num-badge num-a" id="venn-a-val">12</span></label>
+            <input type="range" id="venn-a" min="4" max="60" value="12" />
+          </div>
+          <div class="slider-control">
+            <label for="venn-b">Circle B <span class="num-badge num-b" id="venn-b-val">18</span></label>
+            <input type="range" id="venn-b" min="4" max="60" value="18" />
+          </div>
+        </div>
+        <div class="svg-canvas-wrap" id="venn-svg-host"></div>
+        <div class="stat-strip">
+          <div class="stat-box highlight-gold">
+            <div class="stat-label">Overlap Only = HCF</div>
+            <div class="stat-value" id="venn-hcf-out">6</div>
+          </div>
+          <div class="stat-box highlight-green">
+            <div class="stat-label">Multiply ALL Primes = LCM</div>
+            <div class="stat-value" id="venn-lcm-out">36</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB F: DIVISION LADDER -->
+      <div id="lab-ladder" class="lab-panel">
+        <h3 class="print-only">Lab: Common Division Ladder &amp; Golden Rule</h3>
+        <div class="lab-controls">
+          <div class="slider-control">
+            <label for="lad-a">Number A <span class="num-badge num-a" id="lad-a-val">12</span></label>
+            <input type="range" id="lad-a" min="2" max="48" value="12" />
+          </div>
+          <div class="slider-control">
+            <label for="lad-b">Number B <span class="num-badge num-b" id="lad-b-val">18</span></label>
+            <input type="range" id="lad-b" min="2" max="48" value="18" />
+          </div>
+        </div>
+        <div class="grid grid-2" style="align-items:start;">
+          <div class="card-soft">
+            <strong style="display:block;text-align:center;margin-bottom:0.4rem;">Prime Division Ladder</strong>
+            <p style="font-size:0.82rem;color:var(--ink-muted);text-align:center;margin:0 0 0.6rem;">
+              <span style="background:var(--gold-soft);padding:0.1rem 0.45rem;border-radius:6px;color:#92400e;font-weight:700;">Gold ★ divisors</span> divide <strong>both</strong> numbers → multiply for <strong>HCF</strong>!
+            </p>
+            <div class="ladder-wrap" id="ladder-output"></div>
+          </div>
+          <div class="card-soft">
+            <strong style="display:block;margin-bottom:0.5rem;">Live Golden Rule Proof</strong>
+            <div id="ladder-summary" style="font-size:0.96rem;line-height:1.75;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-nav-bar no-print">
+        <button type="button" class="btn btn-outline" data-goto-section="step-hcf">⬅ Prev: HCF Topic</button>
+        <button type="button" class="btn btn-primary" data-goto-section="step-puzzles">Next: Sound Puzzles (3) ➡</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 3: 3 INTERACTIVE SOUND PUZZLES
+         =================================================== -->
+    <section id="step-puzzles" class="lesson-section card no-print">
+      <div class="section-head">
+        <div>
+          <h2>Step 3 · Interactive Sound Puzzles</h2>
+          <p>Turn up your speakers! Learn by hearing brass bells, scissors snips, traffic beeps &amp; celebratory chimes.</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="test-girl-voice">👧 Maya</button>
+          <button type="button" class="btn btn-outline btn-sm" id="test-boy-voice">👦 Aarav</button>
+          <button type="button" class="btn btn-gold btn-sm" id="puzzle-mute-btn">🔇 Mute Audio</button>
+        </div>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="Choose a sound puzzle">
+        <button type="button" class="lab-tab is-active" data-pz="pz-bells" role="tab">🔔 Puzzle 1: Swinging Bells (LCM)</button>
+        <button type="button" class="lab-tab" data-pz="pz-ribbon" role="tab">✂️ Puzzle 2: Ribbon Cutter (HCF)</button>
+        <button type="button" class="lab-tab" data-pz="pz-match" role="tab">🧩 Puzzle 3: Speed Match Board</button>
+      </div>
+
+      <!-- PUZZLE 1: SWINGING BRASS BELLS & TRAFFIC LIGHT -->
+      <div id="pz-bells" class="lab-panel is-active puzzle-arena">
+        <div class="puzzle-score-bar">
+          <span id="bell-round-label" style="font-weight:800;">🔔 Bell Sync Challenge</span>
+          <span class="tag tag-green" id="bell-time-tag">Second: 0</span>
+          <span class="tag tag-gold" id="bell-score-tag">Solved: 0</span>
+        </div>
+
+        <p id="bell-prompt" style="margin:0 0 0.9rem;font-weight:700;">
+          Left Bell rings every <strong id="b-int-a">3</strong> sec. Right Bell rings every <strong id="b-int-b">4</strong> sec. Press <strong>Start Bells</strong>, listen closely, and tap the golden button right when they will ring <strong>together (LCM)</strong>!
+        </p>
+
+        <div class="grid grid-2" style="align-items:center;margin-bottom:0.9rem;">
+          <!-- Realistic Brass Bells SVG -->
+          <div class="scene-stage" style="text-align:center;background:linear-gradient(180deg,#fef3c7,#fffbeb 72%,#e5e7eb 72%);">
+            <svg viewBox="0 0 380 155" width="380" height="155" role="img" aria-label="Two swinging brass temple bells">
+              <!-- Wooden beam -->
+              <rect x="20" y="10" width="340" height="14" rx="5" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+              <!-- Left Bell -->
+              <g id="bell-left" class="bell-wrap">
+                <circle id="glow-left" class="bell-glow" cx="105" cy="96" r="52" fill="#fde047" opacity="0.45"/>
+                <line x1="105" y1="24" x2="105" y2="45" stroke="#451a03" stroke-width="4"/>
+                <path d="M105 42 C78 42 70 72 62 108 L148 108 C140 72 132 42 105 42 Z" fill="url(#brassGrad)" stroke="#92400e" stroke-width="2.5"/>
+                <ellipse cx="105" cy="108" rx="43" ry="9" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                <circle cx="105" cy="116" r="9" fill="#451a03"/>
+                <text x="105" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f" id="bell-svg-a">3s</text>
+              </g>
+              <!-- Right Bell -->
+              <g id="bell-right" class="bell-wrap">
+                <circle id="glow-right" class="bell-glow" cx="275" cy="96" r="52" fill="#c084fc" opacity="0.45"/>
+                <line x1="275" y1="24" x2="275" y2="45" stroke="#451a03" stroke-width="4"/>
+                <path d="M275 42 C248 42 240 72 232 108 L318 108 C310 72 302 42 275 42 Z" fill="url(#brassGrad2)" stroke="#6d28d9" stroke-width="2.5"/>
+                <ellipse cx="275" cy="108" rx="43" ry="9" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+                <circle cx="275" cy="116" r="9" fill="#2e1065"/>
+                <text x="275" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" id="bell-svg-b">4s</text>
+              </g>
+              <defs>
+                <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f59e0b"/>
+                  <stop offset="45%" stop-color="#fef08a"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+                <linearGradient id="brassGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7c3aed"/>
+                  <stop offset="45%" stop-color="#ddd6fe"/>
+                  <stop offset="100%" stop-color="#6d28d9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div style="display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.35rem;">
+              <button type="button" class="btn btn-primary btn-sm" id="bell-start-btn">▶ Start Bells</button>
+              <button type="button" class="btn btn-outline btn-sm" id="bell-stop-btn">⏹ Stop</button>
+              <button type="button" class="btn btn-gold btn-sm" id="bell-new-btn">🎲 New Pair</button>
+              <button type="button" class="mute-inline-btn" data-mute-toggle>🔇 Mute</button>
+            </div>
+          </div>
+
+          <!-- Realistic Traffic Light Companion + Guess Panel -->
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:center;">
+            <div class="signal-housing" aria-label="Traffic light sync indicator">
+              <div class="signal-bulb" id="sig-red" title="Left bell"></div>
+              <div class="signal-bulb" id="sig-amber" title="Right bell"></div>
+              <div class="signal-bulb" id="sig-green" title="TOGETHER (LCM)!"></div>
+            </div>
+            <div style="flex:1 1 200px;">
+              <div style="font-weight:800;margin-bottom:0.45rem;">At which second do they ring TOGETHER first?</div>
+              <div class="cut-choice-row" id="bell-choices"></div>
+              <div id="bell-feedback" style="margin-top:0.65rem;font-weight:700;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PUZZLE 2: RIBBON CUTTER (HCF) -->
+      <div id="pz-ribbon" class="lab-panel puzzle-arena">
+        <div class="puzzle-score-bar">
+          <span style="font-weight:800;">✂️ Ribbon Cutter (Find the HCF!)</span>
+          <span class="tag tag-gold" id="rib-score-tag">Solved: 0</span>
+        </div>
+        <p style="margin:0 0 0.75rem;font-weight:700;">
+          Choose the <strong>LONGEST ruler blade</strong> that cuts BOTH ribbons into equal pieces with <strong>zero red leftover waste</strong>!
+        </p>
+
+        <div style="background:#fff;border:2px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:0.85rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:800;">
+            <span>🔵 Blue Ribbon: <strong id="rib-len-a">12</strong> cm</span>
+            <span id="rib-info-a" style="color:var(--sky-dark);"></span>
+          </div>
+          <div class="ribbon-track" id="rib-track-a" style="background:#2563eb;"></div>
+
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:800;margin-top:0.75rem;">
+            <span>🟣 Purple Ribbon: <strong id="rib-len-b">18</strong> cm</span>
+            <span id="rib-info-b" style="color:var(--purple);"></span>
+          </div>
+          <div class="ribbon-track" id="rib-track-b" style="background:#7c3aed;"></div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <div style="font-size:0.88rem;font-weight:800;margin-bottom:0.35rem;">Try a blade size (cm):</div>
+            <div class="cut-choice-row" id="rib-blades"></div>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="rib-new-btn">🎲 New Ribbons</button>
+        </div>
+        <div id="rib-feedback" style="margin-top:0.75rem;font-weight:700;"></div>
+      </div>
+
+      <!-- PUZZLE 3: SPEED MATCH BOARD -->
+      <div id="pz-match" class="lab-panel puzzle-arena">
+        <div class="puzzle-score-bar">
+          <span style="font-weight:800;">🧩 LCM &amp; HCF Speed Match</span>
+          <span class="tag tag-green" id="match-progress-tag">0 / 6 Pairs</span>
+          <button type="button" class="btn btn-gold btn-sm" id="match-reset-btn">🔄 Shuffle New Board</button>
+        </div>
+        <p style="margin:0 0 0.85rem;">Tap a <strong>Question tile</strong> and then tap its matching <strong>Answer tile</strong>! Every match plays a happy chime.</p>
+        <div class="match-grid" id="match-board"></div>
+        <div id="match-feedback" style="margin-top:0.8rem;font-weight:800;text-align:center;"></div>
+      </div>
+      <div class="section-nav-bar no-print">
+        <button type="button" class="btn btn-outline" data-goto-section="step-labs">⬅ Prev: Visual Labs</button>
+        <button type="button" class="btn btn-primary" data-goto-section="step-quick">Next: Quick Check ➡</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 4: QUICK CHECK (4 WARM-UPS)
+         =================================================== -->
+    <section id="step-quick" class="lesson-section card no-print">
+      <div class="section-head">
+        <div>
+          <h2>Step 4 · Quick Check Warm-Up</h2>
+          <p>4 super-quick questions to lock in the ideas before the main quiz!</p>
+        </div>
+        <span class="tag tag-green">+15 Star XP</span>
+      </div>
+      <div id="quick-check-host"></div>
+      <div class="section-nav-bar no-print">
+        <button type="button" class="btn btn-outline" data-goto-section="step-puzzles">⬅ Prev: Sound Puzzles</button>
+        <button type="button" class="btn btn-primary" data-goto-section="step-quiz">Next: 15-MCQ Cadet Quiz ➡</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 5: CADET QUIZ (15 MCQs)
+         =================================================== -->
+    <section id="step-quiz" class="lesson-section card no-print">
+      <div class="section-head">
+        <div>
+          <h2>Step 5 · Cadet Quiz — 15 AISSEE MCQs</h2>
+          <p>Take your time! Use <strong>Need a Hint?</strong> if stuck. Score <strong>9+ (60%)</strong> to unlock the <strong>🏅 Factor Master</strong> badge!</p>
+        </div>
+        <span class="tag tag-gold">15 Questions · No Negative Marking</span>
+      </div>
+      <div id="chapter-quiz-host"></div>
+      <div class="section-nav-bar no-print">
+        <button type="button" class="btn btn-outline" data-goto-section="step-quick">⬅ Prev: Quick Check</button>
+        <a href="../dashboard.html" class="btn btn-success">📊 View My Progress &amp; Badges ➡</a>
+      </div>
+    </section>
+
+    <section class="card no-print" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <h3 style="margin-bottom:0.2rem;">Awesome work, Cadet!</h3>
+        <p style="margin:0;color:var(--ink-muted);">Your stars, badges, and tricky questions are saved automatically on this device.</p>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a href="../index.html" class="btn btn-outline">🏠 Mission Hub</a>
+        <a href="../dashboard.html" class="btn btn-primary">📊 My Progress &amp; Mistakes</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    Junior Cadet Academy · AISSEE Class 6 Interactive Study Material · 100% Offline HTML + Web Audio
+  </footer>
+
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/audio-helper.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/quiz-engine.js"></script>
+  <script src="../assets/data/questions/math/lcm-hcf.js"></script>
+
+  <script>
+    /* =======================================================
+       Shared Math Helpers
+       ======================================================= */
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b !== 0) { const t = b; b = a % b; a = t; }
+      return a;
+    }
+    function lcm(a, b) { return (a * b) / gcd(a, b); }
+    function getFactors(n) {
+      const r = [];
+      for (let i = 1; i <= n; i++) if (n % i === 0) r.push(i);
+      return r;
+    }
+    function primeFactorsList(n) {
+      const r = [];
+      let x = n, d = 2;
+      while (x > 1) {
+        while (x % d === 0) { r.push(d); x = x / d; }
+        d++;
+      }
+      return r;
+    }
+    function isPrime(n) {
+      if (n < 2) return false;
+      for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+      return true;
+    }
+    function formatPowerForm(arr) {
+      const sup = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹" };
+      const counts = {};
+      arr.forEach((p) => { counts[p] = (counts[p] || 0) + 1; });
+      return Object.keys(counts).sort((a,b) => a - b).map((p) => {
+        const c = String(counts[p]);
+        return c === "1" ? p : p + c.split("").map((d) => sup[d] || d).join("");
+      }).join(" × ");
+    }
+
+    const DATA = window.LCM_HCF_DATA;
+    CadetUI.renderNavbar({ root: "..", active: "chapter", showPrint: true });
+    CadetProgress.markVisited(DATA.chapterId);
+
+    document.getElementById("read-story-btn").addEventListener("click", () => {
+      CadetAudio.speak(document.getElementById("story-text").innerText);
+    });
+
+    function syncPuzzleMuteBtn() {
+      const btn = document.getElementById("puzzle-mute-btn");
+      if (!btn) return;
+      const on = CadetAudio.isEnabled();
+      btn.textContent = on ? "🔊 Sound ON (Mute)" : "🔇 Muted (Unmute)";
+      btn.classList.toggle("btn-gold", on);
+      btn.classList.toggle("btn-outline", !on);
+    }
+    syncPuzzleMuteBtn();
+
+    document.getElementById("puzzle-mute-btn").addEventListener("click", () => {
+      const nowOn = CadetAudio.toggleMute();
+      syncPuzzleMuteBtn();
+      CadetUI.toast(nowOn ? "🔊 Sound ON!" : "🔇 Audio Muted!");
+    });
+    document.getElementById("test-girl-voice").addEventListener("click", () => {
+      CadetAudio.previewVoice("girl");
+      syncPuzzleMuteBtn();
+    });
+    document.getElementById("test-boy-voice").addEventListener("click", () => {
+      CadetAudio.previewVoice("boy");
+      syncPuzzleMuteBtn();
+    });
+    window.addEventListener("cadet:audio-updated", syncPuzzleMuteBtn);
+
+    // ---- Smooth Tabbed Section Navigation (No Endless Scrolling) ----
+    const SECTION_IDS = ["step-fm", "step-lcm", "step-hcf", "step-labs", "step-puzzles", "step-quick", "step-quiz"];
+    let showAllMode = false;
+
+    function showSection(targetId, scrollToTop = true) {
+      showAllMode = false;
+      const toggleBtn = document.getElementById("toggle-all-sections");
+      if (toggleBtn) toggleBtn.textContent = "📄 Show All Topics";
+
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const active = id === targetId;
+        el.classList.toggle("is-paged-hidden", !active);
+        el.classList.toggle("is-paged-active", active);
+      });
+
+      document.querySelectorAll(".mission-steps .step-tab").forEach((tab) => {
+        tab.classList.toggle("is-active", tab.dataset.gotoSection === targetId);
+      });
+
+      CadetUI.renderMath(document.getElementById(targetId));
+
+      if (scrollToTop) {
+        const nav = document.querySelector(".mission-steps");
+        if (nav) nav.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    document.querySelectorAll("[data-goto-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showSection(btn.dataset.gotoSection, true);
+        CadetAudio.playPop();
+      });
+    });
+
+    document.getElementById("toggle-all-sections").addEventListener("click", () => {
+      showAllMode = !showAllMode;
+      const btn = document.getElementById("toggle-all-sections");
+      if (showAllMode) {
+        SECTION_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) { el.classList.remove("is-paged-hidden"); el.classList.add("is-paged-active"); }
+        });
+        btn.textContent = "📑 Single Topic View";
+        CadetUI.renderMath(document.body);
+      } else {
+        showSection("step-fm", true);
+      }
+    });
+
+    // Show Step 1 (Factors & Multiples) cleanly on initial load
+    showSection("step-fm", false);
+
+    // ---- Interactive Factor Pair & Multiple Explorer (Step 1) ----
+    document.getElementById("read-fm-btn").addEventListener("click", () => {
+      CadetAudio.speak(document.getElementById("fm-text").innerText);
+    });
+
+    const fmInput = document.getElementById("fm-num");
+    function updateFmLab() {
+      const n = Number(fmInput.value);
+      document.getElementById("fm-num-val").textContent = n;
+      document.getElementById("fm-ftitle").textContent = n;
+      document.getElementById("fm-mtitle").textContent = n;
+
+      const pairs = [];
+      for (let d = 1; d * d <= n; d++) {
+        if (n % d === 0) pairs.push([d, n / d]);
+      }
+      const allF = getFactors(n);
+
+      document.getElementById("fm-pairs-out").innerHTML = pairs
+        .map(([a, b]) => `• $${n} \\div ${a} = ${b} \\;\\Rightarrow\\; (${a}, ${b})$`)
+        .join("<br>");
+      document.getElementById("fm-factors-list").innerHTML = `$${allF.join(", ")}$ (${allF.length} total)`;
+
+      const mults = [];
+      for (let k = 1; k <= 8; k++) {
+        mults.push(`• $${n} \\times ${k} = \\mathbf{${n * k}}$`);
+      }
+      document.getElementById("fm-multiples-out").innerHTML = mults.join("<br>");
+      CadetUI.renderMath(document.getElementById("step-fm"));
+    }
+    fmInput.addEventListener("input", () => { updateFmLab(); CadetAudio.playPop(); });
+    document.querySelectorAll("[data-fm-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        fmInput.value = btn.dataset.fmPreset;
+        updateFmLab();
+        CadetAudio.playPop();
+      });
+    });
+    updateFmLab();
+
+    // Generic tab switcher for both Labs and Puzzles
+    function wireTabGroup(tabSelector, panelPrefix, markLab) {
+      document.querySelectorAll(tabSelector).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset[panelPrefix];
+          const section = btn.closest("section");
+          section.querySelectorAll(tabSelector).forEach((b) => b.classList.remove("is-active"));
+          section.querySelectorAll(".lab-panel").forEach((p) => p.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          document.getElementById(targetId).classList.add("is-active");
+          CadetAudio.playPop();
+          if (markLab) CadetProgress.markLabUsed(DATA.chapterId);
+        });
+      });
+    }
+    wireTabGroup("[data-lab]", "lab", true);
+    wireTabGroup("[data-pz]", "pz", true);
+
+    // Detective flip cards
+    document.querySelectorAll("#clue-cards .clue-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("is-revealed");
+        if (card.classList.contains("is-revealed")) {
+          card.classList.add(card.dataset.kind === "lcm" ? "is-lcm" : "is-hcf");
+          CadetAudio.playCorrect();
+        }
+      });
+    });
+
+    /* =======================================================
+       ANIMATED MARCHING CADETS STORY (0..12 seconds)
+       ======================================================= */
+    const ticksG = document.getElementById("march-ticks");
+    // Replace gray SVG fills with crisp dark navy
+    for (let t = 0; t <= 12; t++) {
+      const x = 56 + t * 52;
+      const isBoth = t > 0 && t % 4 === 0 && t % 6 === 0;
+      const isA = t > 0 && t % 4 === 0;
+      const isB = t > 0 && t % 6 === 0;
+      const fill = isBoth ? "#15803d" : isA ? "#1d4ed8" : isB ? "#6d28d9" : "#0a1628";
+      ticksG.innerHTML += `
+        <line x1="${x}" y1="106" x2="${x}" y2="122" stroke="${fill}" stroke-width="${isBoth ? 4 : 2}"/>
+        <circle cx="${x}" cy="114" r="${isBoth ? 6 : 3.5}" fill="${fill}"/>
+        <text x="${x}" y="140" text-anchor="middle" font-size="13" font-weight="${isBoth || isA || isB ? 800 : 700}" fill="${fill}">${t}s</text>
+      `;
+    }
+
+    let marchTimer = null;
+    function setCadetPos(sec) {
+      const xA = 56 + Math.min(12, Math.floor(sec / 4) * 4) * 52;
+      const xB = 56 + Math.min(12, Math.floor(sec / 6) * 6) * 52;
+      document.getElementById("cadet-a").setAttribute("transform", `translate(${xA}, 36)`);
+      document.getElementById("cadet-b").setAttribute("transform", `translate(${xB}, 60)`);
+      const st = document.getElementById("march-status");
+      if (sec === 12) {
+        st.className = "tag tag-green";
+        st.textContent = "Time: 12 s · BOOM! Both land TOGETHER = LCM(4, 6) = 12!";
+      } else {
+        st.className = "tag tag-sky";
+        st.textContent = `Time: ${sec} s · Aarav at ${Math.floor(sec/4)*4}s, Maya at ${Math.floor(sec/6)*6}s`;
+      }
+    }
+    document.getElementById("march-play-btn").addEventListener("click", () => {
+      clearInterval(marchTimer);
+      let s = 0;
+      setCadetPos(0);
+      marchTimer = setInterval(() => {
+        s++;
+        setCadetPos(s);
+        const hitA = s % 4 === 0;
+        const hitB = s % 6 === 0;
+        if (hitA && hitB) {
+          CadetAudio.playSyncBell();
+          CadetUI.confetti(28);
+          clearInterval(marchTimer);
+        } else if (hitA) {
+          CadetAudio.playDrum(true);
+        } else if (hitB) {
+          CadetAudio.playDrum(false);
+        }
+        if (s >= 12) clearInterval(marchTimer);
+      }, 480);
+    });
+    document.getElementById("march-reset-btn").addEventListener("click", () => {
+      clearInterval(marchTimer);
+      setCadetPos(0);
+    });
+
+    /* =======================================================
+       LAB A: SVG LEAP ARCS NUMBER LINE
+       ======================================================= */
+    const arcA = document.getElementById("arc-a");
+    const arcB = document.getElementById("arc-b");
+
+    function updateArcLab() {
+      const a = Number(arcA.value);
+      const b = Number(arcB.value);
+      const L = lcm(a, b);
+      document.getElementById("arc-a-val").textContent = a;
+      document.getElementById("arc-b-val").textContent = b;
+      document.getElementById("arc-lcm-out").textContent = L;
+      document.getElementById("arc-aj-out").textContent = L / a;
+      document.getElementById("arc-bj-out").textContent = L / b;
+
+      const W = 760, H = 195, pad = 34;
+      const stepX = (W - pad * 2) / L;
+      const baseY = 104;
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+      // Axis line
+      s += `<line x1="${pad}" y1="${baseY}" x2="${W - pad}" y2="${baseY}" stroke="#334155" stroke-width="3"/>`;
+      // Blue top arcs (A)
+      for (let x = 0; x < L; x += a) {
+        const x1 = pad + x * stepX;
+        const x2 = pad + (x + a) * stepX;
+        const mx = (x1 + x2) / 2;
+        const h = Math.min(72, 22 + a * 6.2);
+        s += `<path d="M ${x1} ${baseY} Q ${mx} ${baseY - h * 2} ${x2} ${baseY}" fill="none" stroke="#2563eb" stroke-width="3"/>`;
+        s += `<text x="${mx}" y="${baseY - h - 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">+${a}</text>`;
+      }
+      // Purple bottom arcs (B)
+      for (let x = 0; x < L; x += b) {
+        const x1 = pad + x * stepX;
+        const x2 = pad + (x + b) * stepX;
+        const mx = (x1 + x2) / 2;
+        const h = Math.min(62, 20 + b * 5.2);
+        s += `<path d="M ${x1} ${baseY} Q ${mx} ${baseY + h * 1.9} ${x2} ${baseY}" fill="none" stroke="#7c3aed" stroke-width="3"/>`;
+        s += `<text x="${mx}" y="${baseY + h + 12}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">+${b}</text>`;
+      }
+      // Ticks
+      const showEvery = L > 42 ? 4 : L > 26 ? 2 : 1;
+      for (let i = 0; i <= L; i++) {
+        const px = pad + i * stepX;
+        const isLcm = i === L;
+        const isTickLabel = isLcm || i === 0 || i % showEvery === 0;
+        if (isLcm) {
+          s += `<circle cx="${px}" cy="${baseY}" r="11" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>`;
+          s += `<text x="${px}" y="${baseY - 18}" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">LCM=${L}</text>`;
+        } else {
+          s += `<circle cx="${px}" cy="${baseY}" r="${i % a === 0 || i % b === 0 ? 4 : 2.5}" fill="#334155"/>`;
+        }
+        if (isTickLabel) {
+          s += `<text x="${px}" y="${baseY + (isLcm ? 28 : 16)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0a1628">${i}</text>`;
+        }
+      }
+      s += `</svg>`;
+      document.getElementById("arc-svg-host").innerHTML = s;
+    }
+    arcA.addEventListener("input", () => { updateArcLab(); CadetAudio.playHop(true); CadetProgress.markLabUsed(DATA.chapterId); });
+    arcB.addEventListener("input", () => { updateArcLab(); CadetAudio.playHop(false); CadetProgress.markLabUsed(DATA.chapterId); });
+    document.getElementById("arc-sound-btn").addEventListener("click", () => {
+      CadetAudio.playHop(true);
+      setTimeout(() => CadetAudio.playHop(false), 180);
+      setTimeout(() => CadetAudio.playSyncBell(), 400);
+    });
+    updateArcLab();
+
+    /* =======================================================
+       LAB B: MULTIPLE HOPPER GRID
+       ======================================================= */
+    const lcmA = document.getElementById("lcm-a");
+    const lcmB = document.getElementById("lcm-b");
+    function updateLcmLab() {
+      const a = Number(lcmA.value), b = Number(lcmB.value);
+      const L = lcm(a, b), H = gcd(a, b);
+      document.getElementById("lcm-a-val").textContent = a;
+      document.getElementById("lcm-b-val").textContent = b;
+      document.getElementById("lcm-out").textContent = L;
+      document.getElementById("lcm-hcf-out").textContent = H;
+      const maxNum = Math.max(60, Math.min(144, L));
+      const commons = [];
+      let html = "";
+      for (let i = 1; i <= maxNum; i++) {
+        const isA = i % a === 0, isB = i % b === 0;
+        let cls = "", label = "";
+        if (isA && isB) {
+          commons.push(i);
+          if (i === L) { cls = "is-lcm"; label = "LCM!"; } else { cls = "mult-both"; label = "BOTH"; }
+        } else if (isA) { cls = "mult-a"; label = "A"; }
+        else if (isB) { cls = "mult-b"; label = "B"; }
+        html += `<div class="num-cell ${cls}"><span>${i}</span>${label ? `<span class="cell-tag">${label}</span>` : ""}</div>`;
+      }
+      document.getElementById("lcm-grid").innerHTML = html;
+      document.getElementById("lcm-commons-out").textContent = commons.slice(0, 6).join(", ");
+    }
+    lcmA.addEventListener("input", () => { updateLcmLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    lcmB.addEventListener("input", () => { updateLcmLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    updateLcmLab();
+
+    /* =======================================================
+       LAB C: FACTOR BUBBLES
+       ======================================================= */
+    const hcfA = document.getElementById("hcf-a");
+    const hcfB = document.getElementById("hcf-b");
+    function updateHcfLab() {
+      const a = Number(hcfA.value), b = Number(hcfB.value);
+      const fa = getFactors(a), fb = getFactors(b);
+      const setB = new Set(fb);
+      const common = fa.filter((x) => setB.has(x));
+      const H = common[common.length - 1];
+      document.getElementById("hcf-a-val").textContent = a;
+      document.getElementById("hcf-b-val").textContent = b;
+      document.getElementById("fa-title").textContent = a;
+      document.getElementById("fb-title").textContent = b;
+      const bubbleHtml = (arr, otherSet) => arr.map((x) => `<span class="bubble ${x === H ? "is-hcf" : otherSet.has(x) ? "common" : ""}">${x}</span>`).join("");
+      document.getElementById("fa-bubbles").innerHTML = bubbleHtml(fa, setB);
+      document.getElementById("fb-bubbles").innerHTML = bubbleHtml(fb, new Set(fa));
+      document.getElementById("fc-out").textContent = common.join(", ");
+      document.getElementById("fhcf-out").textContent = H;
+      document.getElementById("fcoprime-out").textContent = H === 1 ? "Yes! (HCF = 1)" : "No";
+    }
+    hcfA.addEventListener("input", () => { updateHcfLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    hcfB.addEventListener("input", () => { updateHcfLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    updateHcfLab();
+
+    /* =======================================================
+       LAB D: INTERACTIVE PRIME FACTOR TREE (SVG)
+       ======================================================= */
+    const treeInput = document.getElementById("tree-num");
+    function buildTree(n) {
+      if (isPrime(n)) return { val: n, prime: true, left: null, right: null };
+      let split = 2;
+      for (let d = 2; d * d <= n; d++) {
+        if (n % d === 0) { split = d; break; }
+      }
+      return { val: n, prime: false, left: buildTree(split), right: buildTree(n / split) };
+    }
+    function measureLeaves(node) {
+      if (!node.left && !node.right) return 1;
+      return measureLeaves(node.left) + measureLeaves(node.right);
+    }
+    function getDepth(node) {
+      if (!node.left && !node.right) return 1;
+      return 1 + Math.max(getDepth(node.left), getDepth(node.right));
+    }
+    function updateTreeLab() {
+      const n = Number(treeInput.value);
+      document.getElementById("tree-num-val").textContent = n;
+      const root = buildTree(n);
+      const pf = primeFactorsList(n);
+      document.getElementById("tree-expr").textContent = pf.join(" × ");
+      document.getElementById("tree-pow").textContent = formatPowerForm(pf);
+
+      const leafCount = measureLeaves(root);
+      const depth = getDepth(root);
+      const W = Math.max(360, leafCount * 82 + 60);
+      const levelH = 68;
+      const H = Math.max(150, depth * levelH + 40);
+      const lines = [], nodes = [];
+
+      function layout(node, xMin, xMax, y) {
+        const cx = (xMin + xMax) / 2;
+        if (node.left && node.right) {
+          const lCount = measureLeaves(node.left);
+          const rCount = measureLeaves(node.right);
+          const mid = xMin + (xMax - xMin) * (lCount / (lCount + rCount));
+          const childY = y + levelH;
+          const lx = (xMin + mid) / 2;
+          const rx = (mid + xMax) / 2;
+          lines.push(`<line x1="${cx}" y1="${y}" x2="${lx}" y2="${childY}" stroke="#1e3a8a" stroke-width="3"/>`);
+          lines.push(`<line x1="${cx}" y1="${y}" x2="${rx}" y2="${childY}" stroke="#1e3a8a" stroke-width="3"/>`);
+          layout(node.left, xMin, mid, childY);
+          layout(node.right, mid, xMax, childY);
+        }
+        if (node.prime) {
+          nodes.push(`<circle cx="${cx}" cy="${y}" r="21" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>`);
+          nodes.push(`<text x="${cx}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${node.val}</text>`);
+        } else {
+          nodes.push(`<rect x="${cx - 24}" y="${y - 19}" width="48" height="38" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>`);
+          nodes.push(`<text x="${cx}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">${node.val}</text>`);
+        }
+      }
+      layout(root, 24, W - 24, 38);
+      document.getElementById("tree-svg-host").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="${Math.min(680, W)}" height="${H}">
+          ${lines.join("")}
+          ${nodes.join("")}
+        </svg>
+        <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:0.35rem;">
+          <span class="tag tag-sky">Blue Box = Composite (keeps splitting)</span>
+          <span class="tag tag-green">Green Circle = Prime Leaf (stops!)</span>
+        </div>
+      `;
+    }
+    treeInput.addEventListener("input", () => { updateTreeLab(); CadetAudio.playPop(); CadetProgress.markLabUsed(DATA.chapterId); });
+    document.querySelectorAll("[data-tree-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        treeInput.value = btn.dataset.treePreset;
+        updateTreeLab();
+        CadetAudio.playPop();
+      });
+    });
+    updateTreeLab();
+
+    /* =======================================================
+       LAB E: INTERACTIVE PRIME-FACTOR VENN DIAGRAM
+       ======================================================= */
+    const vennA = document.getElementById("venn-a");
+    const vennB = document.getElementById("venn-b");
+    function updateVennLab() {
+      const a = Number(vennA.value), b = Number(vennB.value);
+      document.getElementById("venn-a-val").textContent = a;
+      document.getElementById("venn-b-val").textContent = b;
+      const pA = primeFactorsList(a);
+      const pB = primeFactorsList(b).slice();
+      const onlyA = [], common = [];
+      pA.forEach((p) => {
+        const idx = pB.indexOf(p);
+        if (idx !== -1) { common.push(p); pB.splice(idx, 1); }
+        else onlyA.push(p);
+      });
+      const onlyB = pB;
+      const H = gcd(a, b), L = lcm(a, b);
+      document.getElementById("venn-hcf-out").textContent = H;
+      document.getElementById("venn-lcm-out").textContent = L;
+
+      const drawList = (arr, cx, startY, color) => {
+        if (!arr.length) return `<text x="${cx}" y="${startY}" text-anchor="middle" font-size="14" font-weight="800" fill="#0a1628">—</text>`;
+        return arr.map((val, i) => {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const ox = arr.length === 1 ? 0 : (col === 0 ? -18 : 18);
+          const oy = row * 34;
+          return `<circle cx="${cx + ox}" cy="${startY + oy}" r="15" fill="${color}" stroke="#fff" stroke-width="2"/>
+                  <text x="${cx + ox}" y="${startY + oy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${val}</text>`;
+        }).join("");
+      };
+
+      document.getElementById("venn-svg-host").innerHTML = `
+        <svg viewBox="0 0 560 250" width="560" height="250">
+          <circle cx="205" cy="130" r="100" fill="rgba(43,130,246,0.16)" stroke="#2563eb" stroke-width="3.5"/>
+          <circle cx="355" cy="130" r="100" fill="rgba(124,58,237,0.16)" stroke="#7c3aed" stroke-width="3.5"/>
+          <text x="152" y="24" text-anchor="middle" class="venn-label" fill="#1d4ed8">Only in ${a}</text>
+          <text x="280" y="24" text-anchor="middle" class="venn-label" fill="#b45309">Shared (HCF)</text>
+          <text x="408" y="24" text-anchor="middle" class="venn-label" fill="#6d28d9">Only in ${b}</text>
+          ${drawList(onlyA, 152, 95, "#2563eb")}
+          ${drawList(common, 280, 95, "#f59e0b")}
+          ${drawList(onlyB, 408, 95, "#7c3aed")}
+        </svg>
+        <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:0.25rem;">
+          <strong>HCF</strong> = multiply <span style="color:#b45309;font-weight:800;">gold overlap</span> (${common.length ? common.join(" × ") : "1"}) = <strong>${H}</strong> ·
+          <strong>LCM</strong> = multiply <strong>every circle dot</strong> = <strong>${L}</strong>
+        </div>
+      `;
+    }
+    vennA.addEventListener("input", () => { updateVennLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    vennB.addEventListener("input", () => { updateVennLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    updateVennLab();
+
+    /* =======================================================
+       LAB F: DIVISION LADDER & GOLDEN RULE
+       ======================================================= */
+    const ladA = document.getElementById("lad-a");
+    const ladB = document.getElementById("lad-b");
+    function updateLadderLab() {
+      const origA = Number(ladA.value), origB = Number(ladB.value);
+      document.getElementById("lad-a-val").textContent = origA;
+      document.getElementById("lad-b-val").textContent = origB;
+      let a = origA, b = origB, d = 2;
+      const rows = [], allDivs = [], commonDivs = [];
+      while (a > 1 || b > 1) {
+        if (a % d === 0 || b % d === 0) {
+          const both = (a % d === 0 && b % d === 0);
+          rows.push({ divisor: d, a, b, both });
+          allDivs.push(d);
+          if (both) commonDivs.push(d);
+          if (a % d === 0) a /= d;
+          if (b % d === 0) b /= d;
+        } else d++;
+      }
+      const H = gcd(origA, origB), L = lcm(origA, origB);
+      let tableHtml = `<table class="ladder-table">`;
+      rows.forEach((r) => {
+        tableHtml += `<tr><td class="divisor ${r.both ? "is-common" : ""}">${r.divisor}${r.both ? " ★" : ""}</td><td class="row-val">${r.a}</td><td class="row-val">${r.b}</td></tr>`;
+      });
+      tableHtml += `<tr><td class="divisor"></td><td class="row-val"><strong>1</strong></td><td class="row-val"><strong>1</strong></td></tr></table>`;
+      document.getElementById("ladder-output").innerHTML = tableHtml;
+      document.getElementById("ladder-summary").innerHTML = `
+        <div><strong>HCF(${origA}, ${origB})</strong> = ${commonDivs.length ? commonDivs.join(" × ") : "1"} = <strong style="color:var(--sky-dark);">${H}</strong></div>
+        <div><strong>LCM(${origA}, ${origB})</strong> = ${allDivs.join(" × ")} = <strong style="color:var(--green-dark);">${L}</strong></div>
+        <hr style="border:none;border-top:2px dashed var(--border-strong);margin:0.7rem 0;" />
+        <div>• HCF × LCM = ${H} × ${L} = <strong>${H * L}</strong></div>
+        <div>• A × B = ${origA} × ${origB} = <strong>${origA * origB}</strong></div>
+        <div class="tag tag-green" style="margin-top:0.5rem;">✅ Both equal ${H * L}!</div>
+      `;
+    }
+    ladA.addEventListener("input", () => { updateLadderLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    ladB.addEventListener("input", () => { updateLadderLab(); CadetProgress.markLabUsed(DATA.chapterId); });
+    updateLadderLab();
+
+    /* =======================================================
+       PUZZLE 1: SWINGING BRASS BELLS (LCM + Sound!)
+       ======================================================= */
+    const BELL_PAIRS = [[3, 4], [2, 5], [4, 6], [3, 5], [4, 5], [6, 8]];
+    let bellIdx = 0, bellSolved = 0, bellTimer = null;
+
+    function setupBellRound() {
+      clearInterval(bellTimer);
+      const [a, b] = BELL_PAIRS[bellIdx % BELL_PAIRS.length];
+      const L = lcm(a, b);
+      document.getElementById("b-int-a").textContent = a;
+      document.getElementById("b-int-b").textContent = b;
+      document.getElementById("bell-svg-a").textContent = a + "s";
+      document.getElementById("bell-svg-b").textContent = b + "s";
+      document.getElementById("bell-time-tag").textContent = "Second: 0";
+      document.getElementById("bell-feedback").textContent = "";
+      ["sig-red", "sig-amber", "sig-green"].forEach((id) => document.getElementById(id).className = "signal-bulb");
+
+      const opts = new Set([L, a + b, a * b === L ? L + a : a * b, Math.max(2, L - a)]);
+      while (opts.size < 4) opts.add(L + opts.size * 2);
+      const sorted = Array.from(opts).sort((x, y) => x - y);
+
+      document.getElementById("bell-choices").innerHTML = sorted.map((val) =>
+        `<button type="button" class="cut-chip" data-bguess="${val}">${val} sec</button>`
+      ).join("");
+
+      document.querySelectorAll("[data-bguess]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const g = Number(btn.dataset.bguess);
+          if (g === L) {
+            bellSolved++;
+            document.getElementById("bell-score-tag").textContent = "Solved: " + bellSolved;
+            document.getElementById("bell-feedback").innerHTML = `<span style="color:var(--green-dark);">🎉 YES! LCM(${a}, ${b}) = ${L} sec! Both bells chime together!</span>`;
+            document.getElementById("sig-green").classList.add("lit-green");
+            CadetAudio.playSyncBell();
+            CadetUI.confetti(30);
+          } else {
+            document.getElementById("bell-feedback").innerHTML = `<span style="color:var(--coral);">Not quite (${g} sec)! Listen closely or list multiples of ${a} and ${b}.</span>`;
+            CadetAudio.playWrong();
+          }
+        });
+      });
+    }
+    setupBellRound();
+
+    function swingBell(wrapId, glowId) {
+      const w = document.getElementById(wrapId), g = document.getElementById(glowId);
+      w.classList.remove("is-ringing"); void w.offsetWidth; w.classList.add("is-ringing");
+      g.classList.add("is-on");
+      setTimeout(() => g.classList.remove("is-on"), 450);
+    }
+
+    document.getElementById("bell-start-btn").addEventListener("click", () => {
+      clearInterval(bellTimer);
+      const [a, b] = BELL_PAIRS[bellIdx % BELL_PAIRS.length];
+      const L = lcm(a, b);
+      let sec = 0;
+      bellTimer = setInterval(() => {
+        sec++;
+        document.getElementById("bell-time-tag").textContent = `Second: ${sec}`;
+        const hitA = sec % a === 0;
+        const hitB = sec % b === 0;
+        document.getElementById("sig-red").classList.toggle("lit-red", hitA && !hitB);
+        document.getElementById("sig-amber").classList.toggle("lit-amber", hitB && !hitA);
+        document.getElementById("sig-green").classList.toggle("lit-green", hitA && hitB);
+        if (hitA && hitB) {
+          swingBell("bell-left", "glow-left");
+          swingBell("bell-right", "glow-right");
+          CadetAudio.playSyncBell();
+          document.getElementById("bell-feedback").innerHTML = `<span style="color:var(--green-dark);">🔔 DING-DONG! Both rang TOGETHER at <strong>${sec} sec</strong> (LCM)!</span>`;
+          if (sec >= L) clearInterval(bellTimer);
+        } else if (hitA) {
+          swingBell("bell-left", "glow-left");
+          CadetAudio.playBell(523.25);
+        } else if (hitB) {
+          swingBell("bell-right", "glow-right");
+          CadetAudio.playBell(783.99);
+        } else {
+          CadetAudio.playBeep(420);
+        }
+        if (sec >= Math.max(L, 12)) clearInterval(bellTimer);
+      }, 650);
+    });
+    document.getElementById("bell-stop-btn").addEventListener("click", () => clearInterval(bellTimer));
+    document.getElementById("bell-new-btn").addEventListener("click", () => { bellIdx++; setupBellRound(); CadetAudio.playPop(); });
+
+    /* =======================================================
+       PUZZLE 2: RIBBON CUTTER (HCF + Scissor Snip Sound!)
+       ======================================================= */
+    const RIBBON_PAIRS = [[12, 18], [16, 24], [15, 25], [20, 30], [18, 27]];
+    let ribIdx = 0, ribSolved = 0;
+
+    function drawRibbon(elId, infoId, total, blade) {
+      const full = Math.floor(total / blade);
+      const rem = total % blade;
+      let html = "";
+      for (let i = 0; i < full; i++) {
+        html += `<div class="ribbon-seg" style="width:${(blade / total) * 100}%;">${blade}</div>`;
+      }
+      if (rem > 0) {
+        html += `<div class="ribbon-seg is-leftover" style="width:${(rem / total) * 100}%;">+${rem}</div>`;
+      }
+      document.getElementById(elId).innerHTML = html;
+      document.getElementById(infoId).textContent = rem === 0
+        ? `✅ ${full} exact pieces!`
+        : `❌ ${full} pieces + ${rem} cm waste`;
+    }
+
+    function setupRibbonRound() {
+      const [a, b] = RIBBON_PAIRS[ribIdx % RIBBON_PAIRS.length];
+      const H = gcd(a, b);
+      document.getElementById("rib-len-a").textContent = a;
+      document.getElementById("rib-len-b").textContent = b;
+      document.getElementById("rib-feedback").textContent = "";
+
+      const blades = new Set([1, H]);
+      if (H > 2) blades.add(Math.floor(H / 2));
+      blades.add(H + 1);
+      blades.add(H + 2);
+      const sorted = Array.from(blades).filter((x) => x >= 1 && x <= Math.min(a, b)).sort((x, y) => x - y);
+
+      document.getElementById("rib-blades").innerHTML = sorted.map((bl) =>
+        `<button type="button" class="cut-chip" data-blade="${bl}">${bl} cm</button>`
+      ).join("");
+
+      drawRibbon("rib-track-a", "rib-info-a", a, a);
+      drawRibbon("rib-track-b", "rib-info-b", b, b);
+
+      document.querySelectorAll("[data-blade]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-blade]").forEach((x) => x.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const bl = Number(btn.dataset.blade);
+          CadetAudio.playSnip();
+          drawRibbon("rib-track-a", "rib-info-a", a, bl);
+          drawRibbon("rib-track-b", "rib-info-b", b, bl);
+          if (bl === H) {
+            ribSolved++;
+            document.getElementById("rib-score-tag").textContent = "Solved: " + ribSolved;
+            document.getElementById("rib-feedback").innerHTML = `<span style="color:var(--green-dark);">🎉 SNIP PERFECT! <strong>${bl} cm</strong> is the LONGEST zero-waste blade → HCF(${a}, ${b}) = ${H} cm!</span>`;
+            CadetAudio.playCorrect();
+            CadetUI.confetti(28);
+          } else if (a % bl === 0 && b % bl === 0) {
+            document.getElementById("rib-feedback").innerHTML = `<span style="color:#b45309;">👍 Zero waste with ${bl} cm, but can you cut an even <strong>LONGER</strong> piece? Try a bigger blade!</span>`;
+          } else {
+            document.getElementById("rib-feedback").innerHTML = `<span style="color:var(--coral);">Oops! Red leftover waste! Pick a blade that divides both ${a} and ${b} evenly.</span>`;
+            CadetAudio.playWrong();
+          }
+        });
+      });
+    }
+    setupRibbonRound();
+    document.getElementById("rib-new-btn").addEventListener("click", () => { ribIdx++; setupRibbonRound(); CadetAudio.playPop(); });
+
+    /* =======================================================
+       PUZZLE 3: SPEED MATCH BOARD
+       ======================================================= */
+    const MATCH_PAIRS = [
+      { id: "m1", q: "LCM(4, 6)", a: "12" },
+      { id: "m2", q: "HCF(12, 18)", a: "6" },
+      { id: "m3", q: "LCM(3, 5)", a: "15" },
+      { id: "m4", q: "HCF(7, 8)", a: "1" },
+      { id: "m5", q: "LCM(8, 12)", a: "24" },
+      { id: "m6", q: "HCF(20, 30)", a: "10" }
+    ];
+    let selectedTile = null, matchedCount = 0;
+
+    function shuffle(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function setupMatchBoard() {
+      selectedTile = null;
+      matchedCount = 0;
+      document.getElementById("match-progress-tag").textContent = "0 / 6 Pairs";
+      document.getElementById("match-feedback").textContent = "";
+      const tiles = [];
+      MATCH_PAIRS.forEach((p) => {
+        tiles.push({ pairId: p.id, text: p.q, kind: "Q" });
+        tiles.push({ pairId: p.id, text: p.a, kind: "A" });
+      });
+      const board = document.getElementById("match-board");
+      board.innerHTML = shuffle(tiles).map((t, idx) =>
+        `<button type="button" class="match-tile" data-idx="${idx}" data-pid="${t.pairId}" data-kind="${t.kind}">${t.text}</button>`
+      ).join("");
+
+      board.querySelectorAll(".match-tile").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("is-matched")) return;
+          if (!selectedTile) {
+            selectedTile = btn;
+            btn.classList.add("is-selected");
+            CadetAudio.playPop();
+            return;
+          }
+          if (selectedTile === btn) {
+            btn.classList.remove("is-selected");
+            selectedTile = null;
+            return;
+          }
+          const isMatch = selectedTile.dataset.pid === btn.dataset.pid && selectedTile.dataset.kind !== btn.dataset.kind;
+          if (isMatch) {
+            selectedTile.classList.remove("is-selected");
+            selectedTile.classList.add("is-matched");
+            btn.classList.add("is-matched");
+            selectedTile.disabled = true;
+            btn.disabled = true;
+            matchedCount++;
+            document.getElementById("match-progress-tag").textContent = `${matchedCount} / 6 Pairs`;
+            CadetAudio.playCorrect();
+            if (matchedCount === 6) {
+              document.getElementById("match-feedback").innerHTML = `<span style="color:var(--green-dark);font-size:1.1rem;">🏆 ALL 6 MATCHED! You are a true LCM &amp; HCF Speed Master!</span>`;
+              CadetAudio.playFanfare();
+              CadetUI.confetti(45);
+            }
+          } else {
+            const first = selectedTile;
+            first.classList.remove("is-selected");
+            first.classList.add("is-shake");
+            btn.classList.add("is-shake");
+            CadetAudio.playWrong();
+            setTimeout(() => { first.classList.remove("is-shake"); btn.classList.remove("is-shake"); }, 350);
+          }
+          selectedTile = null;
+        });
+      });
+    }
+    setupMatchBoard();
+    document.getElementById("match-reset-btn").addEventListener("click", () => { setupMatchBoard(); CadetAudio.playPop(); });
+
+    // Ensure KaTeX renders once deferred scripts finish loading
+    window.addEventListener("load", () => CadetUI.renderMath(document.body));
+    setTimeout(() => CadetUI.renderMath(document.body), 400);
+
+    /* =======================================================
+       RENDER QUICK CHECK & 15-MCQ QUIZ
+       ======================================================= */
+    CadetUI.syncInlineMuteButtons();
+    CadetQuiz.renderQuickCheck("quick-check-host", DATA.quickCheck, DATA.chapterId);
+    CadetQuiz.renderChapterQuiz({
+      containerId: "chapter-quiz-host",
+      chapterId: DATA.chapterId,
+      chapterTitle: DATA.chapterTitle,
+      badgeTitle: DATA.badgeTitle,
+      badgeIcon: DATA.badgeIcon,
+      questions: DATA.quiz
+    });
+  </script>
+</body>
+</html>
