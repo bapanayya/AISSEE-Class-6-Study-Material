@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Progress &amp; Mistake Notebook — Junior Cadet Academy</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/interactives.css" />
+  <link rel="stylesheet" href="assets/css/print.css" />
+</head>
+<body>
+  <div id="cadet-navbar"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <strong>My Progress &amp; Parent View</strong>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-badges" style="margin-bottom:0.6rem;">
+        <span class="tag tag-white">📊 Cadet Progress Report</span>
+        <span class="tag tag-white">💾 Stored Safely on This Device</span>
+      </div>
+      <h1>My Stars, Badges &amp; Mistake Notebook</h1>
+      <p>Track every chapter you finish, collect shiny badges, and re-try tricky questions until they feel super easy!</p>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="grid grid-4" style="margin-bottom:1.5rem;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Total Star XP</div>
+        <div style="font-family:var(--font-display);font-size:2rem;color:var(--gold-dark);" id="d-xp">0</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Daily Streak</div>
+        <div style="font-family:var(--font-display);font-size:2rem;color:var(--sky-dark);" id="d-streak">1</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Badges Unlocked</div>
+        <div style="font-family:var(--font-display);font-size:2rem;color:var(--green-dark);" id="d-badges">0</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Quizzes Taken</div>
+        <div style="font-family:var(--font-display);font-size:2rem;color:var(--purple);" id="d-quizzes">0</div>
+      </div>
+    </section>
+
+    <!-- Badges Showcase -->
+    <section class="card" style="margin-bottom:1.5rem;">
+      <h2 style="margin-bottom:0.4rem;">🏅 My Badge Cabinet</h2>
+      <div id="badge-list" style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.7rem;"></div>
+    </section>
+
+    <!-- Mistake Notebook -->
+    <section class="card" style="margin-bottom:1.5rem;">
+      <div class="section-head">
+        <div>
+          <h2>📓 Mistake Notebook (Retry Tricky Questions)</h2>
+          <p>Any question answered wrong in a quiz lands here automatically. Get it right once to clear it and earn <strong>+5 Bonus Stars</strong>!</p>
+        </div>
+      </div>
+      <div id="mistakes-host"></div>
+    </section>
+
+    <!-- Recent Quiz History (Parent Summary) -->
+    <section class="card" style="margin-bottom:1.5rem;">
+      <div class="section-head">
+        <div>
+          <h2>👨‍👩‍👧 Recent Quiz History (Parent Summary)</h2>
+          <p>Latest quiz attempts saved in this browser.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm no-print" id="reset-progress-btn">🗑️ Reset All Progress</button>
+      </div>
+      <div id="history-host"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    Junior Cadet Academy · AISSEE Class 6 Interactive Study Material
+  </footer>
+
+  <script src="assets/data/syllabus.js"></script>
+  <script src="assets/js/progress.js"></script>
+  <script src="assets/js/audio-helper.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script>
+    const LETTERS = ["A", "B", "C", "D"];
+    CadetUI.renderNavbar({ root: ".", active: "dashboard", showPrint: true });
+
+    function renderDashboard() {
+      const s = CadetProgress.getState();
+      document.getElementById("d-xp").textContent = s.xp;
+      document.getElementById("d-streak").textContent = s.streakDays + (s.streakDays === 1 ? " day" : " days");
+      document.getElementById("d-badges").textContent = s.badges.length;
+      document.getElementById("d-quizzes").textContent = s.history.length;
+
+      // Badges
+      const badgeEl = document.getElementById("badge-list");
+      if (!s.badges.length) {
+        badgeEl.innerHTML = `<div class="card-soft" style="width:100%;">No badges yet! Score <strong>60% or higher</strong> on the <a href="math/lcm-hcf.html#step-quiz">LCM &amp; HCF Quiz</a> to unlock your first <strong>🏅 Factor Master</strong> badge!</div>`;
+      } else {
+        badgeEl.innerHTML = s.badges.map((b) => `
+          <div class="badge-unlock" style="margin:0;">
+            <span style="font-size:1.4rem;">${b.icon}</span>
+            <span><strong>${b.title}</strong><br><small style="font-family:var(--font-body);font-weight:600;">${b.chapterTitle} · ${b.earnedAt}</small></span>
+          </div>
+        `).join("");
+      }
+
+      // Mistakes
+      const mHost = document.getElementById("mistakes-host");
+      if (!s.mistakes.length) {
+        mHost.innerHTML = `<div class="card-soft">🎉 Your Mistake Notebook is empty! Keep practicing chapters to stay sharp.</div>`;
+      } else {
+        mHost.innerHTML = s.mistakes.map((m) => `
+          <div class="quick-item" data-mid="${m.id}">
+            <div class="q-meta">
+              <span class="tag tag-purple">${m.chapterTitle}</span>
+              <span class="tag tag-gold">Retry to clear (+5 ⭐)</span>
+            </div>
+            <div class="q-text">${m.question}</div>
+            <div class="options-grid">
+              ${m.options.map((opt, oi) => `
+                <button type="button" class="opt-btn" data-oi="${oi}">
+                  <span class="opt-letter">${LETTERS[oi]}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="m-fb"></div>
+          </div>
+        `).join("");
+
+        mHost.querySelectorAll(".quick-item").forEach((card) => {
+          const id = card.dataset.mid;
+          const m = s.mistakes.find((x) => x.id === id);
+          const fb = card.querySelector(".m-fb");
+          card.querySelectorAll(".opt-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const oi = Number(btn.dataset.oi);
+              if (oi === m.answer) {
+                CadetAudio.playCorrect();
+                CadetProgress.resolveMistake(id);
+                CadetUI.toast("Mastered! Cleared from Mistake Notebook (+5 ⭐)");
+                renderDashboard();
+              } else {
+                btn.classList.add("is-wrong");
+                btn.disabled = true;
+                CadetAudio.playWrong();
+                fb.innerHTML = `<div class="explain-box wrong"><strong>Try again!</strong>${m.hint ? "Hint: " + m.hint : m.explanation}</div>`;
+              }
+            });
+          });
+        });
+      }
+
+      // History
+      const hHost = document.getElementById("history-host");
+      if (!s.history.length) {
+        hHost.innerHTML = `<div class="card-soft">No quizzes taken yet. Jump into <a href="math/lcm-hcf.html">LCM &amp; HCF</a> to start!</div>`;
+      } else {
+        hHost.innerHTML = `
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.94rem;">
+              <thead>
+                <tr style="text-align:left;border-bottom:2px solid var(--border);">
+                  <th style="padding:0.55rem;">Chapter</th>
+                  <th style="padding:0.55rem;">Score</th>
+                  <th style="padding:0.55rem;">Stars</th>
+                  <th style="padding:0.55rem;">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${s.history.map((h) => `
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:0.55rem;font-weight:700;">${h.chapterTitle}</td>
+                    <td style="padding:0.55rem;">${h.score} / ${h.total} (${h.pct}%)</td>
+                    <td style="padding:0.55rem;">${"⭐".repeat(h.stars || 0) || "—"}</td>
+                    <td style="padding:0.55rem;color:var(--ink-muted);">${h.date}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    renderDashboard();
+
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      if (confirm("Reset all stars, badges, quiz history, and mistakes? This cannot be undone.")) {
+        CadetProgress.resetAll();
+        CadetUI.toast("Progress reset.");
+        renderDashboard();
+      }
+    });
+  </script>
+</body>
+</html>
