@@ -457,11 +457,15 @@
   transition: transform 0.15s ease, border-color 0.15s ease;
   text-align: left;
   font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  width: 100%;
 }
 .clue-card:hover { transform: translateY(-2px); border-color: var(--sky); }
-.clue-card .clue-q { font-weight: 800; color: var(--ink); margin-bottom: 0.35rem; }
-.clue-card .clue-prompt { font-size: 0.84rem; color: var(--sky-dark); font-weight: 700; }
-.clue-card .clue-ans { display: none; margin-top: 0.55rem; padding-top: 0.55rem; border-top: 2px dashed var(--border); font-size: 0.9rem; }
+.clue-card .clue-q { font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--ink); margin-bottom: 0.4rem; }
+.clue-card .clue-prompt { font-size: 0.95rem; color: var(--sky-dark); font-weight: 800; }
+.clue-card .clue-ans { display: none; margin-top: 0.55rem; padding-top: 0.55rem; border-top: 2px dashed var(--border); font-size: 1rem; line-height: 1.5; color: var(--ink); }
 .clue-card.is-revealed .clue-prompt { display: none; }
 .clue-card.is-revealed .clue-ans { display: block; }
 .clue-card.is-revealed.is-lcm { border-color: var(--green); background: var(--green-soft); }
@@ -702,14 +706,56 @@
   font-weight: 700;
 }
 
-/* Realistic Illustration Stage */
+/* Realistic Illustration Stage — ALWAYS fits inside viewport */
 .scene-stage {
   background: linear-gradient(180deg, #dff1ff 0%, #f5fbff 68%, #e2f5df 68%, #ccebc7 100%);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 0.85rem;
+  padding: 0.7rem;
   overflow: hidden;
   position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+.scene-stage svg,
+.svg-canvas-wrap svg,
+main svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Clean Drop-Down Menu for Visual Labs & Sound Puzzles */
+.lab-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+.lab-select-wrap label {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.lab-select {
+  width: 100%;
+  max-width: 460px;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--purple);
+  background: linear-gradient(135deg, #f5f3ff, #ffffff);
+  color: #0a1628;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.lab-select.is-puzzle {
+  border-color: #e11d48;
+  background: linear-gradient(135deg, #fff1f2, #ffffff);
 }
 
 /* Bell Swing Animation */
