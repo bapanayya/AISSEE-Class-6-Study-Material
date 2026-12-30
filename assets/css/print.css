@@ -1,0 +1,65 @@
+/* =========================================================
+   Clean Printable Revision Notes / Worksheet Layout
+   ========================================================= */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt !important;
+  }
+
+  .topbar,
+  .breadcrumbs,
+  .mission-steps,
+  .lab-tabs,
+  .lab-controls,
+  .speak-btn,
+  .no-print,
+  .quiz-controls,
+  .footer,
+  .toast,
+  .confetti-piece {
+    display: none !important;
+  }
+
+  .hero {
+    background: none !important;
+    color: #000 !important;
+    border: 2px solid #000 !important;
+    box-shadow: none !important;
+    padding: 0.75rem 1rem !important;
+    margin: 0 0 1rem !important;
+  }
+  .hero h1, .hero p, .hero .tag {
+    color: #000 !important;
+    background: none !important;
+    border: 1px solid #888 !important;
+  }
+
+  .card, .concept-card, .story-box, .rule-box, .quiz-card {
+    box-shadow: none !important;
+    border: 1px solid #444 !important;
+    break-inside: avoid;
+    background: #fff !important;
+  }
+
+  .lab-panel {
+    display: block !important;
+    margin-bottom: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .lesson-section.is-paged-hidden {
+    display: block !important;
+  }
+  .section-nav-bar {
+    display: none !important;
+  }
+
+  .clue-card .clue-prompt { display: none !important; }
+  .clue-card .clue-ans { display: block !important; }
+
+  .print-only { display: block !important; }
+}
+
+.print-only { display: none; }
