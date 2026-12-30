@@ -1114,25 +1114,32 @@
       }
     }
     document.getElementById("march-play-btn").addEventListener("click", () => {
+      CadetAudio.warmUp(); // Pre-unlock audio context so beats fire with zero lag
       clearInterval(marchTimer);
       let s = 0;
       setCadetPos(0);
+      CadetAudio.playBeep(520); // Starting whistle cue
       marchTimer = setInterval(() => {
         s++;
-        setCadetPos(s);
         const hitA = s % 4 === 0;
         const hitB = s % 6 === 0;
+        // Fire sound FIRST so audio leads/locks cleanly with the visual step
         if (hitA && hitB) {
           CadetAudio.playSyncBell();
+          setCadetPos(s);
           CadetUI.confetti(28);
           clearInterval(marchTimer);
+          return;
         } else if (hitA) {
           CadetAudio.playDrum(true);
         } else if (hitB) {
           CadetAudio.playDrum(false);
+        } else {
+          CadetAudio.playBeep(360);
         }
+        setCadetPos(s);
         if (s >= 12) clearInterval(marchTimer);
-      }, 480);
+      }, 460);
     });
     document.getElementById("march-reset-btn").addEventListener("click", () => {
       clearInterval(marchTimer);
