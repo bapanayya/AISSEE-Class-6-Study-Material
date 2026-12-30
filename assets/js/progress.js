@@ -11,7 +11,8 @@
     lastVisitDate: "",
     fontSize: "md",
     soundEnabled: true,
-    voiceMode: "girl", // "girl" | "boy" | "teacher"
+    voiceMode: "girl", // "girl" | "boy" | "teacher" | "custom"
+    customVoiceName: "",
     chapters: {},      // { [chapterId]: { visited, labsUsed, quickCheckDone, bestScore, bestTotal, stars, badge } }
     badges: [],        // [{ id, title, icon, earnedAt }]
     mistakes: [],      // [{ id, chapterId, chapterTitle, question, options, answer, hint, explanation, savedAt }]
@@ -97,13 +98,16 @@
       window.dispatchEvent(new CustomEvent("cadet:audio-updated", { detail: { soundEnabled: state.soundEnabled, voiceMode: state.voiceMode } }));
     },
 
-    setVoiceMode(mode) {
-      const allowed = ["girl", "boy", "teacher"];
+    setVoiceMode(mode, customName = "") {
+      const allowed = ["girl", "boy", "teacher", "custom"];
       const m = allowed.includes(mode) ? mode : "girl";
       const state = load();
       state.voiceMode = m;
+      state.customVoiceName = m === "custom" ? String(customName || "") : "";
       save(state);
-      window.dispatchEvent(new CustomEvent("cadet:audio-updated", { detail: { soundEnabled: state.soundEnabled, voiceMode: state.voiceMode } }));
+      window.dispatchEvent(new CustomEvent("cadet:audio-updated", {
+        detail: { soundEnabled: state.soundEnabled, voiceMode: state.voiceMode, customVoiceName: state.customVoiceName }
+      }));
     },
 
     markVisited(chapterId) {
