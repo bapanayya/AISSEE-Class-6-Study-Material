@@ -62,13 +62,13 @@
               <a class="nav-pill ${active === "home" ? "active-pill" : ""}" href="${root}/index.html">🏠 Home</a>
               <a class="nav-pill ${active === "dashboard" ? "active-pill" : ""}" href="${root}/dashboard.html">📊 Progress</a>
               <span class="nav-pill xp-pill" id="nav-xp-pill" title="Star XP earned">⭐ <strong id="nav-xp-val">${state.xp}</strong></span>
-              <select class="voice-select" id="nav-voice-select" aria-label="Choose reading voice" title="Choose preset or any natural browser voice" style="max-width:225px;">
+              <select class="voice-select" id="nav-voice-select" aria-label="Choose reading voice" title="Choose preset or Indian voice" style="max-width:225px;">
                 <optgroup label="Quick Kid Presets">
                   <option value="preset:girl" ${vMode === "girl" ? "selected" : ""}>👧 Girl Voice (Maya)</option>
                   <option value="preset:boy" ${vMode === "boy" ? "selected" : ""}>👦 Boy Voice (Aarav)</option>
                   <option value="preset:teacher" ${vMode === "teacher" ? "selected" : ""}>🧑 Teacher Voice</option>
                 </optgroup>
-                <optgroup label="⭐ Natural &amp; Browser Voices" id="nav-browser-voices"></optgroup>
+                <optgroup label="🇮🇳 Indian Voices" id="nav-browser-voices"></optgroup>
               </select>
               <button type="button" class="nav-pill ${soundOn ? "is-sound-on" : "is-muted"}" id="nav-sound-btn" aria-pressed="${!soundOn}" title="Mute or unmute all audio &amp; voice">
                 ${soundOn ? "🔊 Sound ON" : "🔇 Muted"}
@@ -104,9 +104,11 @@
       function populateVoices() {
         const group = document.getElementById("nav-browser-voices");
         if (!group || !window.CadetAudio || !window.CadetAudio.getSortedEnglishVoices) return;
-        const voices = window.CadetAudio.getSortedEnglishVoices();
+        const voices = window.CadetAudio.getSortedIndianVoices
+          ? window.CadetAudio.getSortedIndianVoices()
+          : [];
         if (!voices.length) {
-          group.innerHTML = `<option disabled>No extra browser voices found</option>`;
+          group.innerHTML = `<option disabled>No extra Indian voices installed</option>`;
           return;
         }
         const st = window.CadetProgress.getState();
