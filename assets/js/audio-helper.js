@@ -13,10 +13,37 @@
     if ("speechSynthesis" in window) {
       cachedVoices = window.speechSynthesis.getVoices() || [];
     }
+    window.dispatchEvent(new CustomEvent("cadet:voices-loaded", { detail: cachedVoices }));
   }
   loadVoices();
   if ("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis) {
     window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function isNaturalVoice(v) {
+    return /natural|neural|online|google/i.test(v.name || "");
+  }
+
+  function getSortedEnglishVoices() {
+    if (!cachedVoices.length && "speechSynthesis" in window) {
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+    const eng = cachedVoices.filter((v) => /^en/i.test(v.lang));
+    const list = eng.length ? eng.slice() : cachedVoices.slice();
+    return list.sort((a, b) => {
+      const score = (v) => {
+        let s = 0;
+        if (/ana/i.test(v.name) && isNaturalVoice(v)) s += 100; // Real child voice in Edge!
+        if (/maisie/i.test(v.name) && isNaturalVoice(v)) s += 95;
+        if (/neerja|prabhat/i.test(v.name) && isNaturalVoice(v)) s += 85;
+        if (isNaturalVoice(v)) s += 60;
+        if (/en-IN/i.test(v.lang)) s += 20;
+        if (/aria|jenny|guy|ryan|sonia|natasha/i.test(v.name)) s += 10;
+        return s;
+      };
+      const diff = score(b) - score(a);
+      return diff !== 0 ? diff : a.name.localeCompare(b.name);
+    });
   }
 
   function getCtx() {
@@ -53,33 +80,41 @@
     return (window.CadetProgress && window.CadetProgress.getState().voiceMode) || "girl";
   }
 
-  function pickVoice(mode) {
-    if (!cachedVoices.length) loadVoices();
-    const engVoices = cachedVoices.filter((v) => /^en/i.test(v.lang));
-    const pool = engVoices.length ? engVoices : cachedVoices;
+  function getCustomVoiceName() {
+    return (window.CadetProgress && window.CadetProgress.getState().customVoiceName) || "";
+  }
+
+  function pickVoice(mode, customName = "") {
+    const pool = getSortedEnglishVoices();
     if (!pool.length) return null;
 
-    const matchBy = (regex) => pool.find((v) => regex.test(v.name));
-    const indianFirst = (regex) =>
-      pool.find((v) => /en-IN/i.test(v.lang) && regex.test(v.name)) || matchBy(regex);
+    if (mode === "custom" && customName) {
+      const exact = pool.find((v) => v.name === customName) || cachedVoices.find((v) => v.name === customName);
+      if (exact) return exact;
+    }
+
+    const findNat = (regex) =>
+      pool.find((v) => isNaturalVoice(v) && regex.test(v.name)) ||
+      pool.find((v) => regex.test(v.name));
 
     if (mode === "girl") {
+      // Edge's Ana Online (Natural) is a genuine child girl neural voice!
       return (
-        indianFirst(/neerja|heera|priya|aditi|zira|samantha|aria|jenny|sonia|natasha|female|girl|karen|moira|tessa/i) ||
-        pool.find((v) => !/david|mark|george|rishi|prabhat|daniel|alex|male|guy|ryan/i.test(v.name)) ||
+        findNat(/\bana\b|\bmaisie\b/i) ||
+        findNat(/neerja|aria|jenny|sonia|natasha|heera|priya|aditi|zira|samantha|google uk english female/i) ||
         pool[0]
       );
     }
     if (mode === "boy") {
       return (
-        indianFirst(/prabhat|rishi|ravi|david|mark|guy|ryan|george|daniel|alex|james|male|boy/i) ||
+        findNat(/prabhat|guy|ryan|william|eric|andrew|steffan|brian|rishi|ravi|david|mark|google uk english male/i) ||
         pool[0]
       );
     }
     // Teacher voice
     return (
+      findNat(/neerja|aria|jenny|sonia|google uk english female|google us english/i) ||
       pool.find((v) => /en-IN/i.test(v.lang)) ||
-      matchBy(/aria|jenny|samantha|neerja|zira|google uk english female/i) ||
       pool[0]
     );
   }
@@ -138,6 +173,9 @@
   window.CadetAudio = {
     isEnabled,
     getVoiceMode,
+    getCustomVoiceName,
+    getSortedEnglishVoices,
+    isNaturalVoice,
 
     warmUp() {
       if (isEnabled()) getCtx();
@@ -163,8 +201,8 @@
       }
     },
 
-    setVoiceMode(mode) {
-      if (window.CadetProgress) window.CadetProgress.setVoiceMode(mode);
+    setVoiceMode(mode, customName = "") {
+      if (window.CadetProgress) window.CadetProgress.setVoiceMode(mode, customName);
     },
 
     playCorrect() {
@@ -238,7 +276,7 @@
       tone(320, 0, 0.07, 0.11, "sine", 780);
     },
 
-    speak(text, overrideMode = null) {
+    speak(text, overrideMode = null, overrideCustomName = null) {
       if (!isEnabled()) {
         if (window.CadetUI && window.CadetUI.toast) {
           window.CadetUI.toast("🔇 Audio is muted. Tap Unmute to hear the voice!");
@@ -253,10 +291,11 @@
       }
       window.speechSynthesis.cancel();
       const mode = overrideMode || getVoiceMode();
+      const customName = overrideCustomName !== null ? overrideCustomName : getCustomVoiceName();
       const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
       const utter = new SpeechSynthesisUtterance(clean);
       utter.volume = 1.0; // Max browser speech volume
-      const voice = pickVoice(mode);
+      const voice = pickVoice(mode, customName);
       if (voice) {
         utter.voice = voice;
         utter.lang = voice.lang || "en-IN";
@@ -264,24 +303,36 @@
         utter.lang = "en-IN";
       }
 
-      // Tune pitch & speed for playful kid girl / kid boy / clear teacher voice
-      if (mode === "girl") {
-        utter.pitch = 1.42;
+      const isNat = voice && isNaturalVoice(voice);
+      const alreadyChild = voice && /\bana\b|\bmaisie\b/i.test(voice.name);
+
+      // Gentle tuning for Natural/Neural voices (avoids squeaky sound)
+      if (mode === "custom") {
+        utter.pitch = 1.0;
+        utter.rate = 0.96;
+      } else if (alreadyChild) {
+        utter.pitch = 1.02;
+        utter.rate = 0.95;
+      } else if (mode === "girl") {
+        utter.pitch = isNat ? 1.14 : 1.38;
         utter.rate = 0.96;
       } else if (mode === "boy") {
-        utter.pitch = 1.24;
-        utter.rate = 0.98;
+        utter.pitch = isNat ? 1.08 : 1.22;
+        utter.rate = 0.97;
       } else {
         utter.pitch = 1.0;
-        utter.rate = 0.92;
+        utter.rate = 0.93;
       }
       window.speechSynthesis.speak(utter);
     },
 
-    previewVoice(mode) {
-      this.setVoiceMode(mode);
+    previewVoice(mode, customName = "") {
+      this.setVoiceMode(mode, customName);
       if (!isEnabled()) this.enableSound();
-      if (mode === "girl") {
+      if (mode === "custom" && customName) {
+        const shortName = customName.replace(/^Microsoft\s+/i, "").replace(/\s*Online\s*\(Natural\).*$/i, "");
+        this.speak(`Hello Cadet! You selected ${shortName}. Let's learn together!`, "custom", customName);
+      } else if (mode === "girl") {
         this.speak("Hi Cadet! I am Maya! Let's learn LCM and HCF together!", "girl");
       } else if (mode === "boy") {
         this.speak("Hello Cadet! I am Aarav! Ready for some fun math puzzles?", "boy");
