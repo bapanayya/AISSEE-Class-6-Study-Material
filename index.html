@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior Cadet Academy — AISSEE Class 6 Interactive Study Material</title>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/print.css" />
+</head>
+<body>
+  <div id="cadet-navbar"></div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badges" style="margin-bottom:0.7rem;">
+        <span class="tag tag-white">🇮🇳 All India Sainik Schools Entrance Exam</span>
+        <span class="tag tag-white">Class 6 · Interactive Edition</span>
+        <span class="tag tag-white">125 MCQs · 300 Marks · No Negative Marking</span>
+      </div>
+      <h1>Welcome to Junior Cadet Academy!</h1>
+      <p>Learn step by step with colorful visual labs, helpful hints, instant feedback, and star badges. Your progress stays safely saved on this device—no login needed!</p>
+      <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
+        <a href="math/lcm-hcf.html" class="btn btn-gold">🚀 Start Featured Mission: LCM &amp; HCF</a>
+        <a href="dashboard.html" class="btn btn-outline" style="background:#fff;color:#1d63c4;border:none;">📊 My Progress &amp; Badges</a>
+      </div>
+    </section>
+
+    <!-- Live Cadet Stats Strip -->
+    <section class="grid grid-4" style="margin-bottom:1.6rem;" id="home-stats">
+      <div class="card" style="padding:1rem;text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Star XP</div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--gold-dark);" id="stat-xp">0</div>
+      </div>
+      <div class="card" style="padding:1rem;text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Daily Streak</div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--sky-dark);" id="stat-streak">1 day</div>
+      </div>
+      <div class="card" style="padding:1rem;text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Badges Earned</div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--green-dark);" id="stat-badges">0</div>
+      </div>
+      <div class="card" style="padding:1rem;text-align:center;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;">Tricky To Retry</div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--purple);" id="stat-mistakes">0</div>
+      </div>
+    </section>
+
+    <!-- Featured Live Chapter -->
+    <section class="card" style="margin-bottom:1.6rem;border-color:#93c5fd;background:linear-gradient(135deg,#eff6ff,#ffffff);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;">
+        <div style="flex:1 1 320px;">
+          <span class="tag tag-green" style="margin-bottom:0.45rem;">✅ Live &amp; Ready to Review</span>
+          <h2 style="margin-bottom:0.35rem;">📐 Mathematics · Chapter 1: LCM &amp; HCF</h2>
+          <p style="margin:0;color:var(--ink-muted);">Includes the Marching Cadets story, <strong>3 interactive visual labs</strong> (Multiple Hopper, Factor Bubbles, Division Ladder &amp; Golden Rule proof), 4 detective flip-cards, 4 warm-ups, <strong>15 verified AISSEE MCQs</strong>, and a printable notes view!</p>
+        </div>
+        <a href="math/lcm-hcf.html" class="btn btn-primary">Open LCM &amp; HCF ➡</a>
+      </div>
+    </section>
+
+    <!-- Exam Weightage Breakdown -->
+    <section class="card" style="margin-bottom:1.6rem;">
+      <h2 style="margin-bottom:0.3rem;">AISSEE Class 6 Exam Blueprint</h2>
+      <p style="margin:0 0 1rem;color:var(--ink-muted);">Total: <strong>125 Questions · 300 Marks · 150 Minutes (2h 30m)</strong> · OMR Pen-and-Paper · <strong>No Negative Marking</strong></p>
+      <div style="display:flex;height:28px;border-radius:999px;overflow:hidden;border:2px solid var(--border);margin-bottom:0.8rem;" aria-label="Subject marks share">
+        <div style="width:50%;background:var(--sky);color:#fff;font-size:0.78rem;font-weight:800;display:grid;place-items:center;">Math 50% (150M)</div>
+        <div style="width:16.7%;background:var(--purple);color:#fff;font-size:0.72rem;font-weight:800;display:grid;place-items:center;">Int 50M</div>
+        <div style="width:16.7%;background:var(--green);color:#fff;font-size:0.72rem;font-weight:800;display:grid;place-items:center;">Eng 50M</div>
+        <div style="width:16.6%;background:var(--gold);color:#fff;font-size:0.72rem;font-weight:800;display:grid;place-items:center;">GK 50M</div>
+      </div>
+      <div class="grid grid-4" id="subject-cards"></div>
+    </section>
+
+    <!-- Full Chapter Roadmap Preview -->
+    <section id="roadmap-host"></section>
+  </main>
+
+  <footer class="footer container">
+    Junior Cadet Academy · Built for AISSEE Class 6 Aspirants · 100% Offline-Friendly HTML
+  </footer>
+
+  <script src="assets/data/syllabus.js"></script>
+  <script src="assets/js/progress.js"></script>
+  <script src="assets/js/audio-helper.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script>
+    CadetUI.renderNavbar({ root: ".", active: "home" });
+
+    function refreshStats() {
+      const s = CadetProgress.getState();
+      document.getElementById("stat-xp").textContent = s.xp;
+      document.getElementById("stat-streak").textContent = s.streakDays + (s.streakDays === 1 ? " day" : " days");
+      document.getElementById("stat-badges").textContent = s.badges.length;
+      document.getElementById("stat-mistakes").textContent = s.mistakes.length;
+    }
+    refreshStats();
+    window.addEventListener("cadet:progress-updated", refreshStats);
+
+    const syllabus = window.AISSEE_SYLLABUS;
+    const state = CadetProgress.getState();
+
+    // Subject weight cards
+    document.getElementById("subject-cards").innerHTML = syllabus.subjects.map((subj) => {
+      const liveCount = subj.chapters.filter((c) => c.status === "live").length;
+      return `
+        <div class="card-soft" style="border-style:solid;border-color:var(--border);background:#fff;">
+          <div style="font-size:1.5rem;margin-bottom:0.25rem;">${subj.icon}</div>
+          <h3 style="font-size:1.05rem;margin-bottom:0.2rem;">${subj.name}</h3>
+          <div style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:0.45rem;">
+            ${subj.questions} Qs × ${subj.marksEach}M = <strong>${subj.totalMarks} Marks</strong>
+          </div>
+          <span class="tag tag-${subj.color}">${liveCount} Live · ${subj.chapters.length} Chapters</span>
+        </div>
+      `;
+    }).join("");
+
+    // Full roadmap sections
+    document.getElementById("roadmap-host").innerHTML = syllabus.subjects.map((subj) => `
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+          <div>
+            <h2 style="font-size:1.3rem;margin-bottom:0.15rem;">${subj.icon} ${subj.name}</h2>
+            <p style="margin:0;color:var(--ink-muted);font-size:0.92rem;">${subj.description}</p>
+          </div>
+          <span class="tag tag-${subj.color}">${subj.weightPercent}% of Exam</span>
+        </div>
+        <div class="grid grid-3">
+          ${subj.chapters.map((ch, idx) => {
+            const p = state.chapters[ch.id];
+            const stars = p && p.stars ? "⭐".repeat(p.stars) : "";
+            if (ch.status === "live") {
+              return `
+                <a href="${ch.slug}" class="card-soft" style="border:2px solid var(--sky);background:var(--sky-soft);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:0.4rem;">
+                  <div>
+                    <span class="tag tag-green" style="margin-bottom:0.35rem;">Live Now ${stars}</span>
+                    <div style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;">${idx + 1}. ${ch.title}</div>
+                    <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:0.2rem;">${ch.summary || ""}</div>
+                  </div>
+                  <div style="font-weight:800;font-size:0.86rem;color:var(--sky-dark);">Open Lesson ➡</div>
+                </a>
+              `;
+            }
+            return `
+              <div class="card-soft" style="opacity:0.78;">
+                <span class="tag" style="background:#e0ecff;color:#102a43;margin-bottom:0.3rem;">Coming Next</span>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:0.98rem;">${idx + 1}. ${ch.title}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
