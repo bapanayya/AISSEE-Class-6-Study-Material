@@ -24,26 +24,36 @@
     return /natural|neural|online|google/i.test(v.name || "");
   }
 
-  function getSortedEnglishVoices() {
+  function isIndianVoice(v) {
+    const lang = (v.lang || "").toLowerCase();
+    const name = (v.name || "").toLowerCase();
+    return (
+      lang === "en-in" ||
+      lang.startsWith("en-in") ||
+      /india|neerja|prabhat|heera|ravi|veena|rishi|aditi|priya|kavya|ananya|aarti|rehaan|kunal|madhur|swara/i.test(name)
+    );
+  }
+
+  function getSortedIndianVoices() {
     if (!cachedVoices.length && "speechSynthesis" in window) {
       cachedVoices = window.speechSynthesis.getVoices() || [];
     }
-    const eng = cachedVoices.filter((v) => /^en/i.test(v.lang));
-    const list = eng.length ? eng.slice() : cachedVoices.slice();
+    const list = cachedVoices.filter(isIndianVoice);
     return list.sort((a, b) => {
       const score = (v) => {
         let s = 0;
-        if (/ana/i.test(v.name) && isNaturalVoice(v)) s += 100; // Real child voice in Edge!
-        if (/maisie/i.test(v.name) && isNaturalVoice(v)) s += 95;
-        if (/neerja|prabhat/i.test(v.name) && isNaturalVoice(v)) s += 85;
-        if (isNaturalVoice(v)) s += 60;
-        if (/en-IN/i.test(v.lang)) s += 20;
-        if (/aria|jenny|guy|ryan|sonia|natasha/i.test(v.name)) s += 10;
+        if (isNaturalVoice(v)) s += 80;
+        if (/neerja|prabhat/i.test(v.name)) s += 40;
+        if (/heera|ravi|veena|rishi/i.test(v.name)) s += 20;
         return s;
       };
       const diff = score(b) - score(a);
       return diff !== 0 ? diff : a.name.localeCompare(b.name);
     });
+  }
+
+  function getSortedEnglishVoices() {
+    return getSortedIndianVoices();
   }
 
   function getCtx() {
@@ -175,6 +185,8 @@
     getVoiceMode,
     getCustomVoiceName,
     getSortedEnglishVoices,
+    getSortedIndianVoices,
+    isIndianVoice,
     isNaturalVoice,
 
     warmUp() {
