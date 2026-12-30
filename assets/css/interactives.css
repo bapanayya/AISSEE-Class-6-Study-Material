@@ -1103,3 +1103,164 @@
     padding: 0.45rem;
   }
 }
+
+/* =========================================================
+   Vibrant Kid-Friendly Color Themes for Every Topic Tab & Card
+   High contrast — ZERO gray fonts!
+   ========================================================= */
+
+/* Step 1: Factors & Multiples — Sunny Orange */
+.step-tab[data-goto-section="step-fm"] {
+  border-color: #fdba74;
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+}
+.step-tab[data-goto-section="step-fm"] .step-num { background: #f97316; color: #fff; }
+.step-tab[data-goto-section="step-fm"].is-active {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: #c2410c;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(234, 88, 12, 0.32);
+}
+.step-tab[data-goto-section="step-fm"].is-active small { color: #fff7ed; }
+.step-tab[data-goto-section="step-fm"].is-active .step-num { background: #fff; color: #c2410c; }
+#step-fm {
+  border-top: 8px solid #f97316;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 140px);
+}
+#step-fm .section-head h2 { color: #c2410c; }
+
+/* Step 2: LCM Topic — Emerald Green */
+.step-tab[data-goto-section="step-lcm"] {
+  border-color: #86efac;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+.step-tab[data-goto-section="step-lcm"] .step-num { background: #16a34a; color: #fff; }
+.step-tab[data-goto-section="step-lcm"].is-active {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  border-color: #166534;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.32);
+}
+.step-tab[data-goto-section="step-lcm"].is-active small { color: #f0fdf4; }
+.step-tab[data-goto-section="step-lcm"].is-active .step-num { background: #fff; color: #15803d; }
+#step-lcm {
+  border-top: 8px solid #16a34a;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 140px);
+}
+#step-lcm .section-head h2 { color: #15803d; }
+
+/* Step 3: HCF Topic — Royal Sky Blue */
+.step-tab[data-goto-section="step-hcf"] {
+  border-color: #93c5fd;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+.step-tab[data-goto-section="step-hcf"] .step-num { background: #2563eb; color: #fff; }
+.step-tab[data-goto-section="step-hcf"].is-active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: #1e40af;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.32);
+}
+.step-tab[data-goto-section="step-hcf"].is-active small { color: #eff6ff; }
+.step-tab[data-goto-section="step-hcf"].is-active .step-num { background: #fff; color: #1d4ed8; }
+#step-hcf {
+  border-top: 8px solid #2563eb;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 140px);
+}
+#step-hcf .section-head h2 { color: #1d4ed8; }
+
+/* Step 4: Visual Labs — Playful Purple */
+.step-tab[data-goto-section="step-labs"] {
+  border-color: #c4b5fd;
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+}
+.step-tab[data-goto-section="step-labs"] .step-num { background: #7c3aed; color: #fff; }
+.step-tab[data-goto-section="step-labs"].is-active {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border-color: #5b21b6;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(124, 58, 237, 0.32);
+}
+.step-tab[data-goto-section="step-labs"].is-active small { color: #f5f3ff; }
+.step-tab[data-goto-section="step-labs"].is-active .step-num { background: #fff; color: #6d28d9; }
+#step-labs {
+  border-top: 8px solid #7c3aed;
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 140px);
+}
+#step-labs .section-head h2 { color: #6d28d9; }
+
+/* Step 5: Sound Puzzles — Cheerful Rose Pink */
+.step-tab[data-goto-section="step-puzzles"] {
+  border-color: #fda4af;
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+}
+.step-tab[data-goto-section="step-puzzles"] .step-num { background: #e11d48; color: #fff; }
+.step-tab[data-goto-section="step-puzzles"].is-active {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: #9f1239;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(225, 29, 72, 0.32);
+}
+.step-tab[data-goto-section="step-puzzles"].is-active small { color: #fff1f2; }
+.step-tab[data-goto-section="step-puzzles"].is-active .step-num { background: #fff; color: #be123c; }
+#step-puzzles {
+  border-top: 8px solid #e11d48;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 140px);
+}
+#step-puzzles .section-head h2 { color: #be123c; }
+
+/* Step 6: Quick Check — Ocean Teal */
+.step-tab[data-goto-section="step-quick"] {
+  border-color: #5eead4;
+  background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+}
+.step-tab[data-goto-section="step-quick"] .step-num { background: #0d9488; color: #fff; }
+.step-tab[data-goto-section="step-quick"].is-active {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  border-color: #115e59;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(13, 148, 136, 0.32);
+}
+.step-tab[data-goto-section="step-quick"].is-active small { color: #f0fdfa; }
+.step-tab[data-goto-section="step-quick"].is-active .step-num { background: #fff; color: #0f766e; }
+#step-quick {
+  border-top: 8px solid #0d9488;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 140px);
+}
+#step-quick .section-head h2 { color: #0f766e; }
+
+/* Step 7: Cadet Quiz — Championship Gold */
+.step-tab[data-goto-section="step-quiz"] {
+  border-color: #fcd34d;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+}
+.step-tab[data-goto-section="step-quiz"] .step-num { background: #d97706; color: #fff; }
+.step-tab[data-goto-section="step-quiz"].is-active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: #b45309;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(217, 119, 6, 0.34);
+}
+.step-tab[data-goto-section="step-quiz"].is-active small { color: #fffbeb; }
+.step-tab[data-goto-section="step-quiz"].is-active .step-num { background: #fff; color: #b45309; }
+#step-quiz {
+  border-top: 8px solid #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 140px);
+}
+#step-quiz .section-head h2 { color: #b45309; }
+
+/* Colorful Puzzle Arena borders */
+#pz-bells { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fbbf24; }
+#pz-ribbon { background: linear-gradient(135deg, #fdf2f8, #fce7f3); border-color: #f472b6; }
+#pz-match { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-color: #2dd4bf; }
+
+/* Colorful Quick Check cards alternating playful top borders */
+#quick-check-host .quick-item:nth-child(4n+1) { border-top: 5px solid #2563eb; background: #f8fbff; }
+#quick-check-host .quick-item:nth-child(4n+2) { border-top: 5px solid #16a34a; background: #f6fef9; }
+#quick-check-host .quick-item:nth-child(4n+3) { border-top: 5px solid #7c3aed; background: #faf8ff; }
+#quick-check-host .quick-item:nth-child(4n+4) { border-top: 5px solid #f97316; background: #fffaf5; }
+
+/* Vibrant hero gradient */
+.hero {
+  background: linear-gradient(125deg, #1d4ed8 0%, #2563eb 35%, #7c3aed 72%, #db2777 100%) !important;
+}
